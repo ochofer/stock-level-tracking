@@ -220,7 +220,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <div class="ch-docs"><a href="../note/stock-level-tracking_note_2026-11.pdf">Note (PDF)</a><a href="https://github.com/ochofer/stock-level-tracking">Code on GitHub</a></div>
 </div></section>
 <nav class="tabs" aria-label="Views"><div class="wrap">
-<button type="button" data-view="summary" aria-selected="true">Summary</button><button type="button" data-view="data" aria-selected="false"><span class="lg">Benchmark</span><span class="sh">Data</span></button><button type="button" data-view="mandate" aria-selected="false">Mandate</button><button type="button" data-view="attribution" aria-selected="false">Attribution</button><button type="button" data-view="method" aria-selected="false"><span class="lg">Method and terms</span><span class="sh">Method</span></button>
+<button type="button" data-view="summary" aria-selected="true">Summary</button><button type="button" data-view="data" aria-selected="false"><span class="lg">Benchmark</span><span class="sh">Data</span></button><button type="button" data-view="mandate" aria-selected="false">Mandate</button><button type="button" data-view="attribution" aria-selected="false">Performance attribution</button><button type="button" data-view="method" aria-selected="false"><span class="lg">Method and terms</span><span class="sh">Method</span></button>
 </div></nav>
 <main class="wrap">
 
@@ -251,7 +251,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <div class="ch-fact"><dt>Estimators compared</dt><dd>The sample, Ledoit-Wolf, factor and principal-component estimators, each from three years of daily returns.</dd></div>
 <div class="ch-fact"><dt>Rebalancing</dt><dd>Monthly. The turnover that index changes require lies outside the cap.</dd></div>
 <div class="ch-fact"><dt>Costs</dt><dd>Gross of fees. Trading cost at 10 basis points per unit of one-way turnover where stated.</dd></div>
-<div class="ch-fact"><dt>Attribution</dt><dd>By the eleven GICS sectors and Unclassified after Brinson and Fachler (1985)<sup id="ref-2"><a href="#note-2">2</a></sup>, and by the five factors of Fama and French (2015)<sup id="ref-3"><a href="#note-3">3</a></sup> and momentum, monthly, summed without linking.</dd></div>
+<div class="ch-fact"><dt>Performance attribution</dt><dd>By the eleven GICS sectors and Unclassified after Brinson and Fachler (1985)<sup id="ref-2"><a href="#note-2">2</a></sup>, and by the five factors of Fama and French (2015)<sup id="ref-3"><a href="#note-3">3</a></sup> and momentum, monthly, summed without linking.</dd></div>
 <div class="ch-fact"><dt>Written in advance</dt><dd>The 25 thresholds of the gates and expectations were written before the code that tests them ran.</dd></div>
 </dl></aside>
 </div>
@@ -259,7 +259,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <figure class="fig" id="{{id:f-estimators}}">
 <h2>Figure {{n:f-estimators}} | Forecast and realised tracking error under the mandate, four covariance estimators, {{first_w}} to {{last_w}}</h2>
 <p class="cap">Each estimator's mean forecast (hollow) beside the tracking error it realised (filled), in basis points a year, with the bias statistic.</p>
-<p class="text">Every realised value lies to the right of its forecast. The four estimators realise {{te_lo}} to {{te_hi}} basis points a year, and the bias statistic, {{bias_lo}} to {{bias_hi}}, lies above the band of 0.8 to 1.25 on all four. The forecast is the tracking error the month's own covariance matrix implies for the weights the optimiser chose.</p>
+<p class="text">Every realised value lies to the right of its forecast. The four estimators realise {{te_lo}} to {{te_hi}} basis points a year, and the bias statistic, {{bias_lo}} to {{bias_hi}}, lies above the tolerance of 0.8 to 1.25 on all four. The forecast is the tracking error the month's own covariance matrix implies for the weights the optimiser chose.</p>
 <div id="f1" class="chart short"></div>
 <button type="button" class="tbtn" data-table="f1" aria-pressed="false">Table</button><div class="tbl tw" id="t-f1" hidden>{{t_f1}}</div>
 <p class="basis">Simulated. Monthly rebalancing. Before fees. Bias statistic: the standard deviation of each month's active return divided by that month's forecast, over the months with a forecast, 1 for an accurate forecast. It is not the ratio of the two points, which is {{ratio_lo}} to {{ratio_hi}}.</p>
@@ -371,7 +371,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 </div>
 
 <div class="fig" id="{{id:t-factors}}-block">
-<h2 id="{{id:t-factors}}">Table {{n:t-factors}} | The factor attribution, four optimised portfolios under the mandate at the 2 per cent cap, {{first_w}} to {{last_w}}</h2>
+<h2 id="{{id:t-factors}}">Table {{n:t-factors}} | The performance attribution by factor, four optimised portfolios under the mandate at the 2 per cent cap, {{first_w}} to {{last_w}}</h2>
 <p class="cap">Contributions, their sum, the residual and the active return in basis points a year, each with its plain standard error in brackets, the factor share in per cent and the mean active exposures.</p>
 <div class="tw">{{table5}}</div>
 <p class="text">E9, that the contributions and the residual sum to the active return within 1e-9 in every month, and the mean active exposure to the market factor lies within 0.05 of zero on each optimised portfolio, is met. Contributions and residual sum to the active return in every month, and the mean active exposure to the market factor lies between {{mkt_exp_lo}} and {{mkt_exp_hi}} on the four optimised portfolios. On the optimised portfolio built with Ledoit-Wolf the six contributions sum to {{fs_lw_total}} basis points a year and the residual to {{fs_lw_resid}}. The standard errors of this table are plain ones, with no allowance for correlation from one month to the next.</p>
@@ -407,7 +407,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <dt>covariance estimator</dt><dd>a way of estimating the covariance matrix from three years of daily returns. The four compared are the sample estimator, i.e., the sample covariance, the Ledoit-Wolf estimator<sup id="ref-7"><a href="#note-7">7</a></sup>, which shrinks it towards a scaled identity matrix, the factor estimator, a factor model on French's five factors and momentum, and the principal-component estimator, a model with the benchmark as its first factor. The last three are the structured estimators.</dd>
 <dt>eigenvalue</dt><dd>the variance of one of the uncorrelated portfolios a covariance matrix splits into.</dd>
 <dt>condition number</dt><dd>a covariance matrix's largest eigenvalue over its smallest.</dd>
-<dt>band</dt><dd>the range of the bias statistic within which a forecast counts as accurate, 0.8 to 1.25.</dd>
+<dt>tolerance</dt><dd>the range of the bias statistic within which a forecast counts as accurate, 0.8 to 1.25.</dd>
 <dt>bias statistic</dt><dd>the standard deviation of each month's active return divided by that month's forecast, over the months with a forecast above one millionth: the standard deviation of the active return in units of each month's forecast. It is 1 when the forecasts are accurate on average, and it is not the realised tracking error divided by the mean forecast.</dd>
 <dt>paired test</dt><dd>a test of the difference between two figures measured on the same months, here the variance test of Ledoit and Wolf (2011)<sup id="ref-8"><a href="#note-8">8</a></sup> of two realised tracking errors. Its 95 per cent interval comes from a circular block bootstrap, which takes new samples of the months in blocks of 12 consecutive months, and its p-value is the probability from the same bootstrap of a difference at least as far from zero if the two variances were equal. A difference is statistically significant at that level when zero lies outside its interval. The detectable difference is the one the test would find statistically significant at the 5 per cent level four times in five.</dd>
 <dt>studentised interval</dt><dd>a bootstrap interval in which each resample's distance from the estimate is divided by that resample's own standard error. Its critical value is the bootstrap's 95 per cent point of those distances, which the observed difference, divided by its standard error, must exceed to be statistically significant.</dd>
@@ -426,7 +426,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <dt>reweighting</dt><dd>the turnover that following the benchmark's own changes in share counts and its dividends takes.</dd>
 <dt>rebalancing</dt><dd>the optimiser's own moves. The overlap is the trades of one step that the next undoes.</dd>
 <dt>Newey-West standard error</dt><dd>the standard error of a mean that allows each month to be correlated with the next twelve. A plain standard error makes no such allowance.</dd>
-<dt>attribution</dt><dd>a split of the active return into parts that sum to it.</dd>
+<dt>performance attribution</dt><dd>a split of the active return into parts that sum to it.</dd>
 <dt>allocation</dt><dd>the part of the active return from holding a sector at another weight than the benchmark's: the sector's active weight times the benchmark sector's return less the benchmark's.</dd>
 <dt>selection</dt><dd>the part from holding other stocks within a sector: the sector's benchmark weight times the portfolio sector's return less the benchmark sector's.</dd>
 <dt>interaction</dt><dd>the sector's active weight times that same difference.</dd>

@@ -202,7 +202,7 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
     P["fa_bind"] = num(100 * paths[MAIN["factor"]]["cap_binding_share"])
     assert paths[MAIN["ledoit_wolf"]]["cap_binding_share"] == 1.0, "the text says the cap binds in every month on Ledoit-Wolf"
 
-    # --- the attribution ---
+    # --- the performance attribution ---
     P["lw_alloc"], P["lw_sel"], P["lw_int"] = (num(BP * brinson[MAIN["ledoit_wolf"]]["total"][f"{k}_per_year"], 1) for k in C.ATTRIBUTION_TERMS)
     P["lw_alloc_se"], P["lw_sel_se"], P["lw_int_se"] = (num(BP * brinson[MAIN["ledoit_wolf"]]["total"][f"{k}_per_year_se"], 1) for k in C.ATTRIBUTION_TERMS)
     P["lw_ar"] = num(BP * lw["active_return_gross"])
@@ -359,20 +359,20 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
                       num(BP * s["active_return_gross"], 1, True), num(BP * s["active_return_gross_se"]),
                       num(BP * s["active_return_net_at_10bp"], 1, True), num(100 * s["turnover_total_per_year"]),
                       num(100 * s["turnover_chosen_per_year"]), f"{s['held_mean']:.0f}"])
-    # The paths whose interval reaches into the band, listed from the table of twelve.
+    # The paths whose interval reaches into the tolerance, listed from the table of twelve.
     band_hi = C.E6_BIAS_RANGE[1]
     reach = [p for p in C.MONTHLY_PATHS if intervals.loc[C.PATH_LABELS[p], "interval_low"] <= band_hi]
     assert sorted(reach, key=lambda p: p[2]) == [("ledoit_wolf", C.MANDATE, 0.005), ("ledoit_wolf", C.MANDATE, 0.01)], \
-        "the text names the two paths whose interval reaches into the band"
+        "the text names the two paths whose interval reaches into the tolerance"
     assert len(C.MONTHLY_PATHS) == 12 and all(intervals.loc[C.PATH_LABELS[p], "interval_low"] > band_hi
                                               for p in C.MONTHLY_PATHS if p not in reach)
     a_, b_ = (intervals.loc[C.PATH_LABELS[p]] for p in sorted(reach, key=lambda p: p[2]))
-    P["band_reach"] = (f"Of the twelve optimised portfolios under the mandate, two have an interval that reaches into the band, both on "
+    P["band_reach"] = (f"Of the twelve optimised portfolios under the mandate, two have an interval that reaches into the tolerance, both on "
                        f"the Ledoit-Wolf estimator: at the 0.5 per cent cap the bias statistic is {a_['bias']:.2f}, with an "
                        f"interval of {a_['interval_low']:.2f} to {a_['interval_high']:.2f}, and at the 1 per cent cap "
                        f"{b_['bias']:.2f}, from {b_['interval_low']:.2f} to {b_['interval_high']:.2f}, so on those two optimised portfolios "
                        f"the excess over {band_hi} is not statistically significant at the 5 per cent level, and the data do "
-                       f"not rule out a forecast inside the band. On the other ten it is statistically significant at that "
+                       f"not rule out a forecast inside the tolerance. On the other ten it is statistically significant at that "
                        f"level, each interval lying wholly above {band_hi}.")
     P["table2"] = table(["Optimised portfolio", "Realised tracking error", "Mean forecast", "Bias statistic (95 per cent interval)", "Active return, gross",
                          "Newey-West standard error", "Active return, net at 10 bp", "Total turnover, % a year",
@@ -401,7 +401,7 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
                          "Selection, mean absolute, bp a month", "Interaction, mean absolute, bp a month",
                          "Sector-months not held"], rows4)
 
-    # --- Table 5: the factor attribution by path ---
+    # --- Table 5: the performance attribution by factor, by path ---
     FACT = list(C.FACTOR_ATTRIBUTION_FACTORS)
     FNAME = {"Mkt-RF": "Market", "SMB": "Size", "HML": "Value", "RMW": "Profitability", "CMA": "Investment", "Mom": "Momentum"}
     rows5 = []
@@ -479,7 +479,7 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
 
     # --- the four Key points of the dashboard ---
     KEY_POINTS = [
-        "Under the mandate the optimised portfolios built with the four covariance estimators realise 78.9 to 83.6 basis points a year of tracking error, and every estimator's forecast underestimates it. The bias statistic is 1.48 to 1.85, above the band of 0.8 to 1.25, i.e., the realised active return is 48 to 85 per cent more volatile than forecast.",
+        "Under the mandate the optimised portfolios built with the four covariance estimators realise 78.9 to 83.6 basis points a year of tracking error, and every estimator's forecast underestimates it. The bias statistic is 1.48 to 1.85, above the tolerance of 0.8 to 1.25, i.e., the realised active return is 48 to 85 per cent more volatile than forecast.",
         "Index changes require 2.99 per cent a year of the 26.26 per cent of one-way turnover of the optimised portfolio built with Ledoit-Wolf, i.e., 11.4 per cent. Loosening the cap on chosen turnover from 0.5 per cent a month to none raises chosen turnover from 6.3 to 59.4 per cent a year on Ledoit-Wolf and from 6.2 to 14.9 on the factor estimator, and lowers the mean forecast on both. Neither estimator's realised tracking error changes by an amount that is statistically significant at the 5 per cent level on a paired test: +3.1 basis points a year on Ledoit-Wolf, with a 95 per cent interval of −3.6 to +9.8, and −3.7 on the factor estimator, from −18.9 to +11.4, where the comparisons could detect changes of 9.1 and 17.3 four times in five.",
         'On average across months, allocation is the largest of the three Brinson-Fachler terms in absolute value on the three structured estimators, i.e., Ledoit-Wolf, factor and principal-component: 16.4 to 16.7 basis points a month, against 10.6 to 13.8 for selection and 1.5 to 2.2 for interaction. Over the 306 months the mean active return is +0.2 to +13.7 basis points a year before costs, and on no optimised portfolio is it, or any of its three terms, statistically significant at the 5 per cent level. A mean active return of about 35 basis points a year in either direction would be needed. The six factors explain 2 to 13 per cent of its variance.',
         "The benchmark rebuilt from CRSP's list of index members reproduces CRSP's own value-weighted return of the same list with a tracking error of {{recon_te}} basis points a year from {{recon_years_first}} to {{recon_years_last}}. Its spreads between the top and bottom quintiles on momentum and on variance have correlations of {{mom_corr}} and {{var_corr}} with the same spreads within Kenneth R. French's largest size quintile.",

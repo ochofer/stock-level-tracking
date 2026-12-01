@@ -38,7 +38,7 @@ REPO_URL = "https://github.com/ochofer/stock-level-tracking"
 # name, with a subtitle in the reader's words.
 PARTS = [("data", "Benchmark", "A point-in-time S&P 500 universe, built and checked"),
          ("mandate", "Mandate", "Its tracking error and what its turnover is made of"),
-         ("attribution", "Attribution", "The mandate's active return by sector and by factor")]
+         ("attribution", "Performance attribution", "The mandate's active return by sector and by factor")]
 
 # Where each exhibit comes from: the committed files each exhibit is drawn from, by the exhibit's key in the
 # template. The notebook that writes each file is read from the notebooks themselves.

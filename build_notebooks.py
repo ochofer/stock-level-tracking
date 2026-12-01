@@ -730,7 +730,7 @@ NB05 = [
 
 **What this notebook does.** It gives every universe member in every month its company's GVKEY through the link, and the GICS classification in force on the last trading day of the month before. It counts by year the member-months left Unclassified, and why, judges the coverage condition that sets where the evaluation window starts, and computes by month the weight of each GICS sector in the benchmark (the universe with each member weighted by its market value at the start of the month).
 
-**Why it comes here.** The mandate built later holds each sector within 2 percentage points of its weight in the benchmark, cuts two sectors to half weight and excludes two sub-industries, and the attribution (the split of the portfolio's return minus the benchmark's into parts, sector by sector) reads the same sectors. Each needs a sector for every member-month, read as it stood when the month began.
+**Why it comes here.** The mandate built later holds each sector within 2 percentage points of its weight in the benchmark, cuts two sectors to half weight and excludes two sub-industries, and the performance attribution (the split of the portfolio's return minus the benchmark's into parts, sector by sector) reads the same sectors. Each needs a sector for every member-month, read as it stood when the month began.
 
 **Terms used in this notebook.**
 
@@ -738,7 +738,7 @@ NB05 = [
 - *PERMNO*: CRSP's permanent number for a security. *GVKEY*: Compustat's permanent number for a company.
 - *link*: CRSP's table of which GVKEY belongs to which PERMNO, and over which dates, each link with a type and a primary flag. For the sector join a member takes the GVKEY of the link of type LC or LU valid on the last trading day of the month before, whatever its primary flag. Where two are valid, the flags are taken in the order P, C, J, N, then the link that started later, and the member-months concerned are counted. The flag says which of a company's securities is its primary one, which matters going from a company to a security and not from a security to its company. A second share class, such as a company's non-voting shares, reaches its company through a link flagged J, and it has its company's sector.
 - *GICS*: the Global Industry Classification Standard of S&P and MSCI. It places a company in one of 11 sectors (a two-digit code), and below them in an industry group (four digits), an industry (six) and a sub-industry (eight). Compustat keeps each company's classifications with the dates each was in force.
-- *Unclassified*: the twelfth sector, holding every member-month with no GVKEY through a link or no GICS classification in force. It is carried through the mandate and the attribution like the other eleven, so that every sum over sectors still adds up.
+- *Unclassified*: the twelfth sector, holding every member-month with no GVKEY through a link or no GICS classification in force. It is carried through the mandate and the performance attribution like the other eleven, so that every sum over sectors still adds up.
 - *market capitalisation*: price times shares outstanding, at the end of the month before.
 - *benchmark*: the universe weighted by market capitalisation at the start of the month.
 - *sector weight*: the sum of the benchmark's weights of the members in a sector. In memory the twelve weights of a month add up to one. The committed table holds the eleven GICS sectors as shares of the classified capitalisation, from July 1999 to December 2024.
@@ -1513,7 +1513,7 @@ for _, r in bands.iterrows():
     assert abs(r["bias"] - s["bias"]) < 1e-12 and r["months"] == s["bias_months"], r["path"]
 print(bands[["path", "months", "bias", "interval_low", "interval_high"]].round(3).to_string(index=False))
 reach = bands.loc[bands["interval_low"] <= C.E6_BIAS_RANGE[1], "path"].tolist()
-print(f"interval reaching into the band, whose upper end is {C.E6_BIAS_RANGE[1]}: {', '.join(reach)}")
+print(f"interval reaching into the tolerance, whose upper end is {C.E6_BIAS_RANGE[1]}: {', '.join(reach)}")
 print(f"interval wholly above it: {len(bands) - len(reach)} of {len(bands)} paths")
 """),
     md("""
@@ -1530,7 +1530,7 @@ print()
 print(studentised[cols].round(3).to_string(index=False))
 for block, g in studentised.groupby("block"):
     reach = g.loc[g["interval_low"] <= C.E6_BIAS_RANGE[1], "path"].tolist()
-    print(f"blocks of {block} months, interval reaching into the band, whose upper end is {C.E6_BIAS_RANGE[1]}: {', '.join(reach) or 'none'}")
+    print(f"blocks of {block} months, interval reaching into the tolerance, whose upper end is {C.E6_BIAS_RANGE[1]}: {', '.join(reach) or 'none'}")
 """),
     md("""
 ## 7. What is committed
@@ -1694,7 +1694,7 @@ What could still be wrong. The parts depend on the order of the steps, membershi
 
 
 # ---------------------------------------------------------------------------
-# 11: the attribution by sector and by factor
+# 11: the performance attribution by sector and by factor
 # ---------------------------------------------------------------------------
 
 MODULES_11 = """
@@ -1713,7 +1713,7 @@ NAMES = {"sample": "sample", "ledoit_wolf": "Ledoit-Wolf", "factor": "factor", "
 
 NB11 = [
     md("""
-# 11. The attribution: by sector and by factor, E8 and E9
+# 11. The performance attribution: by sector and by factor, E8 and E9
 
 **What this notebook does.** It explains where the mandate's monthly result against the universe it tracks comes from, in two ways that the terms below set out: by sector, with the method of Brinson and Fachler (1985), and through six common sources of return. It judges E8 and E9 and writes the tables that are committed, by year and over the window, and one by month.
 
@@ -1726,8 +1726,8 @@ NB11 = [
 - *active weight*: a weight in the portfolio minus the same weight in the benchmark. The *active return* is the portfolio's return minus the benchmark's, as notebook 09 committed it: each side over the month's names with a return, its weights rescaled to one.
 - *mandate*: constraint set C3 of notebook 08, here at the 2 per cent cap on each of the four covariance matrices. The *tilt* is its rule that holds every Energy and Utilities stock at no more than half its benchmark weight.
 - *sector*: one of the eleven GICS sectors, or Unclassified, the members with no GICS sector, which holds one to three securities a month.
-- *attribution*: a split of the active return into parts that sum to it. Both attributions here use the rescaled weights of the active return, so that they describe the portfolio whose return is committed.
-- *allocation*, *selection* and *interaction*: the three parts of the attribution by sector. With w and b a sector's weight in the portfolio and in the benchmark, R_b the benchmark's return, R_b,s and R_p,s the sector's return in the benchmark and in the portfolio: allocation is (w − b)(R_b,s − R_b), what holding the sector at another weight earned; selection is b(R_p,s − R_b,s), what holding other stocks within it earned; interaction is (w − b)(R_p,s − R_b,s), the product of the two differences. Summed over the twelve sectors they equal the active return.
+- *performance attribution*: a split of the active return into parts that sum to it. Both performance attributions here use the rescaled weights of the active return, so that they describe the portfolio whose return is committed.
+- *allocation*, *selection* and *interaction*: the three parts of the performance attribution by sector. With w and b a sector's weight in the portfolio and in the benchmark, R_b the benchmark's return, R_b,s and R_p,s the sector's return in the benchmark and in the portfolio: allocation is (w − b)(R_b,s − R_b), what holding the sector at another weight earned; selection is b(R_p,s − R_b,s), what holding other stocks within it earned; interaction is (w − b)(R_p,s − R_b,s), the product of the two differences. Summed over the twelve sectors they equal the active return.
 - *held*: a sector is held in a month when one of its stocks with a return has a weight above one millionth. For a sector not held, selection is zero, and interaction is what is left of the sector's part: the sum over its stocks of weight times return, less its weight times the benchmark sector's return.
 - *factor*: a common source of return, here French's five factors and momentum, with their monthly returns taken from French's monthly files.
 - *loading*: a stock's sensitivity to a factor, from the regression of its daily returns less the daily *risk-free rate*, the one-month Treasury bill rate of French's files, on the six factors over the three years before the month: the factor estimator's loadings of notebook 07, for every path.
@@ -1763,9 +1763,9 @@ for r_ in french_records:
 print(f"inputs ready in {time.time() - t0:.0f} s; paths: {[C.PATH_LABELS[p] for p in C.ATTRIBUTION_PATHS]}")
 """),
     md("""
-## 2. Both attributions, month by month
+## 2. Both performance attributions, month by month
 
-Each month the notebook builds the factor estimator's loadings, then for each path splits the active return by sector and computes the inputs of the factor attribution. It checks that the active return it recomputes from the weights equals the one the script recorded.
+Each month the notebook builds the factor estimator's loadings, then for each path splits the active return by sector and computes the inputs of the performance attribution by factor. It checks that the active return it recomputes from the weights equals the one the script recorded.
 """),
     code("""
 t0 = time.time()
@@ -1774,7 +1774,7 @@ print(f"{time.time() - t0:.0f} s; largest gap between the recomputed and the rec
 assert res["active_return_gap"] < 1e-12
 """),
     md("""
-## 3. The attribution by sector and E8
+## 3. The performance attribution by sector and E8
 
 Per path over the window, in basis points a year with Newey-West standard errors, and the mean absolute monthly figure of each total.
 """),
@@ -1806,9 +1806,9 @@ print(f"E8, second clause: {'met' if v['met'] else 'not met'}. It " + " and ".jo
 print(f"E8: {'met' if e8['met'] else 'not met'}.")
 """),
     md("""
-## 4. The attribution by factor and E9
+## 4. The performance attribution by factor and E9
 
-The source repository's factor attribution, copied unchanged in `src/slt/source/attribution.py`, on the same active returns.
+The source repository's performance attribution by factor, copied unchanged in `src/slt/source/attribution.py`, on the same active returns.
 """),
     code("""
 fsum = {p[0]: SA.summarise(res["factor"][p]) for p in C.ATTRIBUTION_PATHS}
@@ -1912,7 +1912,7 @@ for p_ in [X.write_results("brinson_by_year.csv", frame=by_year),
 
 What the notebook establishes: how much of the mandate's active return came from holding sectors at other weights than the benchmark's, how much from the stocks held within them, and how much the six factors explain, on each of the four covariance matrices.
 
-What could still be wrong. The terms are summed over months arithmetically, with no geometric linking, so a year's terms add up to the sum of its monthly active returns, which differs from the active return compounded over the year. Allocation, selection and interaction depend on the order of the definitions, and another convention moves part of the interaction into one of the other two. The factor attribution reads every path through one set of loadings estimated on daily returns, applied to monthly factor returns, and a loading measured with error moves part of a contribution into the residual. And Unclassified, one to three securities a month, is a sector of its own here only so that every identity holds.
+What could still be wrong. The terms are summed over months arithmetically, with no geometric linking, so a year's terms add up to the sum of its monthly active returns, which differs from the active return compounded over the year. Allocation, selection and interaction depend on the order of the definitions, and another convention moves part of the interaction into one of the other two. The performance attribution by factor reads every path through one set of loadings estimated on daily returns, applied to monthly factor returns, and a loading measured with error moves part of a contribution into the residual. And Unclassified, one to three securities a month, is a sector of its own here only so that every identity holds.
 """),
 ]
 
@@ -1967,7 +1967,7 @@ NB12 = [
 - *forecast tracking error*: the tracking error that the month's covariance matrix implies for the month's active weights. The *bias statistic* is the standard deviation of each month's active return divided by that month's forecast, one when the forecasts are right on average.
 - *turnover*: the month's one-way trading as a share of the portfolio. *Chosen turnover* is the part the optimiser chooses and a cap limits, as notebook 10 measured it.
 - *mandate*: constraint set C3 of notebook 08. Its *tilt*: every Energy and Utilities stock capped at half its benchmark weight. A *path* is one covariance estimator under one constraint set at one cap on chosen turnover, run month by month from July 1999 to December 2024.
-- *attribution*: a split of the active return into parts that sum to it. *Allocation* and *selection* are two of the three parts of the attribution by sector of notebook 11, from holding sectors at other weights than the benchmark's and from holding other stocks within a sector.
+- *performance attribution*: a split of the active return into parts that sum to it. *Allocation* and *selection* are two of the three parts of the performance attribution by sector of notebook 11, from holding sectors at other weights than the benchmark's and from holding other stocks within a sector.
 - *Newey-West standard error*: the standard error of a mean that allows each month to be correlated with the next twelve.
 
 **What I expect to see.** This notebook judges nothing: every expectation was judged in notebooks 01 to 11. It reproduces committed figures, and each section prints the table behind its figure.
