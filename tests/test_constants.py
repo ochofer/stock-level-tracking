@@ -1,4 +1,4 @@
-"""Checks on the pre-committed numbers: the counts and formats the code relies on."""
+"""Checks on the study's numbers: the counts and formats the code relies on."""
 import pathlib
 import re
 import sys
@@ -36,7 +36,6 @@ def test_frontier_has_five_caps_per_estimator():
 
 def test_evaluation_window():
     assert months_between(C.EVAL_START, C.EVAL_END) == C.EVAL_MONTHS == 306
-    assert months_between(C.EVAL_START_2026_11_09, C.EVAL_END) == C.EVAL_MONTHS_2026_11_09 == 384
     first_estimate_needs = int(C.DAILY_FILE_START[:4]) + C.COV_DAILY_WINDOW_YEARS
     assert int(C.EVAL_START[:4]) >= first_estimate_needs
     assert C.EVAL_END == C.CRSP_END[:7]

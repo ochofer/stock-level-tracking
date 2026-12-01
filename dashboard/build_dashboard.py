@@ -35,7 +35,7 @@ OUT = os.path.join(SCRIPT_DIR, "index.html")
 REPO_URL = "https://github.com/ochofer/stock-level-tracking"
 
 # The study map: the study's three parts in the order it builds them, each under its tab's
-# name, with a subtitle in the reader's words. The names and subtitles are as cleared on 18 November 2026.
+# name, with a subtitle in the reader's words.
 PARTS = [("data", "Benchmark", "A point-in-time S&P 500 universe, built and checked"),
          ("mandate", "Mandate", "Its tracking error and what its turnover is made of"),
          ("attribution", "Attribution", "The mandate's active return by sector and by factor")]

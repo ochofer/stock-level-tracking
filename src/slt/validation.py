@@ -55,7 +55,7 @@ def crsp_by_month(index_file: pd.DataFrame) -> pd.DataFrame:
 
 
 def crsp_definition(spells: pd.DataFrame, ends: pd.Series, monthly: pd.DataFrame, names: pd.DataFrame) -> pd.DataFrame:
-    """Added 19 November 2026, a diagnostic with no verdict: the return of the S&P 500 universe rebuilt on CRSP's own
+    """A diagnostic with no verdict: the return of the S&P 500 universe rebuilt on CRSP's own
     definition of its index (CRSP's guide, pp. 104 and 106; constants.CRSP_DEFINITION_MEMBERSHIP). In month t: the
     stocks whose membership covers the last trading day of month t, with a price at the end of month t and at the end
     of month t-1, a positive number of shares at the end of month t-1 and a return in month t, less the ADRs (a share
@@ -103,7 +103,7 @@ CRSP_DEFINITION_FORMS = {
 
 
 def crsp_definition_reading(tracking_error: float, levels: tuple = C.CRSP_DEFINITION_READING_LEVELS) -> str:
-    """Added 19 November 2026: how the diagnostic is read, by the two levels of constants.CRSP_DEFINITION_READING_LEVELS,
+    """How the diagnostic is read, by the two levels of constants.CRSP_DEFINITION_READING_LEVELS,
     from the tracking error with dividends of the return on CRSP's definition against CRSP's return: "first" at or
     below the lower level, "third" at or above the upper, "middle" between them (CRSP_DEFINITION_FORMS)."""
     low, high = levels

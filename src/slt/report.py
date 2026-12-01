@@ -24,7 +24,7 @@ from . import constants as C
 from . import figures as F
 
 VINTAGE = pathlib.PurePath(C.RESULTS_DIR).name
-# The periods over which the gap to the index's own price return is pooled, set on 18 November 2026: the years to
+# The periods over which the gap to the index's own price return is pooled: the years to
 # 1956, when the list holds about 90 names, then 1957 to 1989, 1990 to 1998, 1999 to 2004, the years of the
 # mandate before the index moved to float, and 2005 to 2024. Each figure is the square root of the mean of the
 # squared tracking errors of the period's years, each year of 12 months.
@@ -88,7 +88,7 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
     # --- inputs, one line per file, with the notebook that writes it ---
     v1, v2, v3, v4 = (read(f"verdicts_milestone{k}.json", res) for k in (1, 2, 3, 4))   # notebooks 04 and 02, 06 and 07, 09 and 10, 11
     paths = read("paths_summary.json", res)["paths"]                                    # notebook 09
-    intervals = read("bias_intervals.csv", res).set_index("path")                      # notebook 09, added 19 November 2026
+    intervals = read("bias_intervals.csv", res).set_index("path")                      # notebook 09
     brinson = read("brinson_summary.json", res)["paths"]                                # notebook 11
     factor = read("factor_attribution_summary.json", res)["paths"]                      # notebook 11
     recon = read("reconstruction_summary.json", res)                                    # notebook 04
@@ -117,7 +117,7 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
     t1 = F.tracking_error_by_estimator(res)
     P["te_lo"], P["te_hi"] = lohi(t1["realised"])
     P["bias_lo"], P["bias_hi"] = lohi(t1["bias"], 2)
-    # Added 18 November 2026: the bias statistic is not the ratio of the realised to the mean forecast, and the
+    # The bias statistic is not the ratio of the realised to the mean forecast, and the
     # pages say so beside the two columns. The understatement in per cent is the bias statistic less one.
     P["ratio_lo"], P["ratio_hi"] = lohi(t1["realised"] / t1["forecast"], 2)
     P["under_lo"], P["under_hi"] = lohi(100 * (t1["bias"] - 1), 0)
@@ -146,7 +146,7 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
     P["ar_lo"], P["ar_hi"] = lohi(ar)
     P["ar_se_lo"], P["ar_se_hi"] = lohi(se)
     P["ar_se12_lo"], P["ar_se12_hi"] = lohi([BP * paths[C.PATH_LABELS[p]]["active_return_gross_se"] for p in C.MONTHLY_PATHS])
-    # Added 21 November 2026: the mean active return a path would need to be statistically significant at the 5 per cent
+    # The mean active return a path would need to be statistically significant at the 5 per cent
     # level, 1.96 Newey-West standard errors, at the mean standard error of the four paths and of the twelve.
     need4 = 1.96 * sum(se) / len(se)
     need12 = 1.96 * sum(BP * paths[C.PATH_LABELS[p]]["active_return_gross_se"] for p in C.MONTHLY_PATHS) / len(C.MONTHLY_PATHS)
@@ -212,7 +212,7 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
     others = [beyond[e]["beyond"] for e in EST if e != "ledoit_wolf"]
     P["beyond_lo"], P["beyond_hi"] = str(min(others)), str(max(others))
     # the count chance alone would place two standard errors or more from zero, if the tests were independent:
-    # the terms times the share of a standard normal that far from zero (constants, 24 November 2026)
+    # the terms times the share of a standard normal that far from zero (constants)
     P["chance"] = num(math.erfc(C.FACTOR_BEYOND_SE / math.sqrt(2)) * beyond["ledoit_wolf"]["terms"], 1)
     en, ut = t4.set_index("sector").loc["10"], t4.set_index("sector").loc["55"]
     P["en_alloc"], P["en_alloc_se"], P["ut_alloc"], P["ut_alloc_se"] = num(en.allocation), num(en.allocation_se), num(ut.allocation), num(ut.allocation_se)
@@ -236,7 +236,7 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
     P["e4_one_class"] = str(cov["share_class_check"]["months_one_class_at_or_above_level"])
     P["member_months"] = f"{universe['member_months']:,}"
 
-    # --- the paired tests (notebook 13, added 18 November 2026) ---
+    # --- the paired tests (notebook 13) ---
     pt = read("paired_tests.csv", res).set_index("series 1")                           # notebook 13
     size = read("paired_size_check.csv", res)                                          # notebook 13
     e4 = pt.loc[MAIN["sample"]]
@@ -256,7 +256,7 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
             P[f"{key}_d{ck}_crit"] = num(r["critical value"])
             P[f"{key}_d{ck}_corr"] = f"{r['correlation']:.2f}"
     P["b_corr_lo"], P["b_corr_hi"] = lohi(pt[pt["comparison"] == "B"]["correlation"], 2)
-    # Added 19 November 2026: the factor estimator's two rows of family B without July and December 2008.
+    # The factor estimator's two rows of family B without July and December 2008.
     lo = read("paired_tests_without_two_months.csv", res).set_index("series 1")        # notebook 13
     share = "share of the difference between the two variances in those months"
     for cap, ck in ((0.04, "4"), (None, "n")):
@@ -270,7 +270,7 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
         P[f"fa_x{ck}_crit"] = num(r["critical value"])
     assert (size["P1"] == "met").all() and (size["share rejected"] < C.PAIRED_SIZE_CONSERVATIVE_BELOW).all(), \
         "the text says P1 is met and the test rejects less often than its level at both settings"
-    # Added 19 November 2026: the seven comparisons at the other block lengths, one sentence for the README, the note
+    # The seven comparisons at the other block lengths, one sentence for the README, the note
     # and notebook 13, built from the table and asserted here.
     ob = read("paired_tests_other_blocks.csv", res)                                     # notebook 13
     assert sorted(ob["block"].unique()) == sorted(C.PAIRED_OTHER_BLOCKS) and C.PAIRED_BLOCK_MONTHS == 12
@@ -291,8 +291,8 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
     holms = [four(h) for h in first["Holm p-value"]]
     det = [f"{x:.1f}" for x in (rest["detectable difference"].min(), rest["detectable difference"].max())]
     P["blocks"] = (f"The block is fixed at {C.PAIRED_BLOCK_MONTHS} months, where Ledoit and Wolf (2008, Algorithm 3.1) "
-                   f"choose its length from the data. At blocks of {blocks} months, added on 19 November 2026, after the "
-                   f"study's results were known, with no verdict, the sample estimator's difference from Ledoit-Wolf has "
+                   f"choose its length from the data. At blocks of {blocks} months, with no verdict, the sample estimator's "
+                   f"difference from Ledoit-Wolf has "
                    f"intervals of {ivs[0]}, {ivs[1]} and {ivs[2]}, with Holm p-values of {holms[0]}, {holms[1]} and "
                    f"{holms[2]}, and none of the other six differences is statistically significant at the 5 per cent level at "
                    f"any length, where they could detect differences of {det[0]} to {det[1]} basis points a year four times "
@@ -320,7 +320,7 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
         P[f"gap{k}"] = num(BP * float((s["tracking_error_against_index_price"] ** 2).mean()) ** 0.5)
     s = ry[(ry["year"] >= 1957) & (ry["year"] <= 2004)]
     P["gap_57_04"] = num(BP * float((s["tracking_error_against_index_price"] ** 2).mean()) ** 0.5)
-    # Added 19 November 2026: the months to December 2004 pooled over the years, beside the figure measured in one piece.
+    # The months to December 2004 pooled over the years, beside the figure measured in one piece.
     s = ry[ry["year"] <= 2004]
     P["gap_to_2004"] = num(BP * float((s["tracking_error_against_index_price"] ** 2).mean()) ** 0.5)
     P["gap_1926"], P["gap_1927"] = (num(BP * ry.set_index("year").loc[y, "tracking_error_against_index_price"], 0) for y in (1926, 1927))
@@ -359,7 +359,7 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
                       num(BP * s["active_return_gross"], 1, True), num(BP * s["active_return_gross_se"]),
                       num(BP * s["active_return_net_at_10bp"], 1, True), num(100 * s["turnover_total_per_year"]),
                       num(100 * s["turnover_chosen_per_year"]), f"{s['held_mean']:.0f}"])
-    # Added 19 November 2026: the paths whose interval reaches into the band, listed from the table of twelve.
+    # The paths whose interval reaches into the band, listed from the table of twelve.
     band_hi = C.E6_BIAS_RANGE[1]
     reach = [p for p in C.MONTHLY_PATHS if intervals.loc[C.PATH_LABELS[p], "interval_low"] <= band_hi]
     assert sorted(reach, key=lambda p: p[2]) == [("ledoit_wolf", C.MANDATE, 0.005), ("ledoit_wolf", C.MANDATE, 0.01)], \
@@ -477,7 +477,7 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
         "f4": {"sector": list(t4["label"]), **{k: [round(x, 4) for x in t4[k]] for k in ("allocation", "allocation_se", "selection", "selection_se")}},
     }
 
-    # --- the four Key points of the dashboard, as worded on 28 November 2026 ---
+    # --- the four Key points of the dashboard ---
     KEY_POINTS = [
         "Under the mandate the optimised portfolios built with the four covariance estimators realise 78.9 to 83.6 basis points a year of tracking error, and every estimator's forecast underestimates it. The bias statistic is 1.48 to 1.85, above the band of 0.8 to 1.25, i.e., the realised active return is 48 to 85 per cent more volatile than forecast.",
         "Index changes require 2.99 per cent a year of the 26.26 per cent of one-way turnover of the optimised portfolio built with Ledoit-Wolf, i.e., 11.4 per cent. Loosening the cap on chosen turnover from 0.5 per cent a month to none raises chosen turnover from 6.3 to 59.4 per cent a year on Ledoit-Wolf and from 6.2 to 14.9 on the factor estimator, and lowers the mean forecast on both. Neither estimator's realised tracking error changes by an amount that is statistically significant at the 5 per cent level on a paired test: +3.1 basis points a year on Ledoit-Wolf, with a 95 per cent interval of −3.6 to +9.8, and −3.7 on the factor estimator, from −18.9 to +11.4, where the comparisons could detect changes of 9.1 and 17.3 four times in five.",

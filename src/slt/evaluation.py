@@ -320,7 +320,7 @@ def active_returns_table(records: dict) -> tuple:
 
 
 def forecast_table(records: dict) -> tuple:
-    """Added 19 November 2026: the table by month of each mandate path's forecast tracking error, a year's figure as
+    """The table by month of each mandate path's forecast tracking error, a year's figure as
     the script records it, a cell left empty where the path's active return is (the cell rule of the month's active
     weights), so that the two tables hold the same months. Returns the table and the count of empty cells by column."""
     cols, empty = {}, {}
@@ -336,7 +336,7 @@ def forecast_table(records: dict) -> tuple:
 
 def bias_band(active, forecast_te, block: int = C.BIAS_BAND_BLOCK_MONTHS, draws: int = C.BIAS_BAND_DRAWS,
               seed: int = C.BIAS_BAND_SEED, level: float = C.BIAS_BAND_LEVEL) -> tuple:
-    """Added 19 November 2026: a 95% interval on the bias statistic from a circular block bootstrap, as the source
+    """A 95% interval on the bias statistic from a circular block bootstrap, as the source
     repository's block_bootstrap_band computes it: each resample takes ceil(n / block) starting months at random and
     `block` consecutive months from each, running past the last month into the first, keeping each month's active
     return with its forecast; the interval is the central `level` share of the resampled statistics. Over the months
@@ -360,7 +360,7 @@ def bias_band(active, forecast_te, block: int = C.BIAS_BAND_BLOCK_MONTHS, draws:
 
 
 def bias_bands(active_table: pd.DataFrame, forecast_tbl: pd.DataFrame) -> pd.DataFrame:
-    """Added 19 November 2026: for each mandate path, from the two committed tables by month, the bias statistic, its
+    """For each mandate path, from the two committed tables by month, the bias statistic, its
     95% interval and the months it uses. A reader can rerun it from the repository alone."""
     a = active_table.set_index("month")
     f = forecast_tbl.set_index("month")
@@ -394,7 +394,7 @@ def _log_variance_and_psi(y: np.ndarray, block: int) -> tuple:
 
 def bias_band_studentised(active, forecast_te, block: int, draws: int = C.BIAS_BAND_DRAWS, seed: int = C.BIAS_BAND_SEED,
                           level: float = C.BIAS_BAND_LEVEL) -> dict:
-    """Added 24 November 2026, after the results were known, with no verdict (constants.BIAS_STUDENTISED_BLOCKS): a
+    """With no verdict (constants.BIAS_STUDENTISED_BLOCKS): a
     studentised interval on the log of the variance of the month's active return over its monthly forecast, over the
     months bias_statistic uses, read back as a bias statistic. The log variance is a function of the means of the
     ratio and of its square, and its standard error is the delta method's with the long-run covariance from the means
@@ -430,8 +430,8 @@ def bias_band_studentised(active, forecast_te, block: int, draws: int = C.BIAS_B
 
 def bias_bands_studentised(active_table: pd.DataFrame, forecast_tbl: pd.DataFrame,
                            blocks: tuple = C.BIAS_STUDENTISED_BLOCKS) -> pd.DataFrame:
-    """Added 24 November 2026, after the results were known, with no verdict: for each mandate path and each block
-    length, the studentised interval of bias_band_studentised beside the percentile interval of 19 November
+    """With no verdict: for each mandate path and each block
+    length, the studentised interval of bias_band_studentised beside the percentile interval
     (bias_band, blocks of 12), from the two committed tables by month, so that a reader can rerun it from the
     repository alone. Figures to eight decimals, so that the table is the same on any machine."""
     a = active_table.set_index("month")
@@ -454,7 +454,7 @@ def bias_bands_studentised(active_table: pd.DataFrame, forecast_tbl: pd.DataFram
 
 
 def benchmark_turnover(inp: dict, first: str = C.BENCHMARK_TURNOVER_FIRST_MONTH, last: str = C.EVAL_END) -> dict:
-    """Added 19 November 2026: the benchmark's own turnover, as a path's is split (mandate.decompose), for the
+    """The benchmark's own turnover, as a path's is split (mandate.decompose), for the
     benchmark held alone from `first` to `last`, so that the change from the first month to the second is counted.
     In each month after the first, last month's benchmark weights drift with last month's returns (mandate.drift);
     the reference portfolio sells the names that left and buys the entrants at their benchmark weight; the restored

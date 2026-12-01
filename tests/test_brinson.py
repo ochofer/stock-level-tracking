@@ -1,6 +1,6 @@
 """The Brinson-Fachler attribution on made-up months: the identity against the active return as the script records
 it, the rule for a sector the portfolio does not hold, a textbook month by hand, the sums by year and the two
-verdicts' arithmetic (constants.py, the decisions of 17 November 2026)."""
+verdicts' arithmetic (constants.py, the decisions on the attribution)."""
 import pathlib
 import sys
 

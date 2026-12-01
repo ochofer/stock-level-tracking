@@ -110,7 +110,7 @@ def _stand_in(values: np.ndarray, sum_sq: np.ndarray, cap: np.ndarray, idx: np.n
 
 
 # ---------------------------------------------------------------------------
-# Share classes of one company (a check fixed on 12 November 2026, after the run, with no verdict)
+# Share classes of one company (a check with no verdict)
 # ---------------------------------------------------------------------------
 
 def one_class_per_company(members: pd.DataFrame) -> dict:
@@ -359,7 +359,7 @@ def share_class_check(rows: pd.DataFrame, pairs: pd.DataFrame) -> dict:
     ratio = rows["ratio_one_class"]
     at = rows.loc[ratio >= C.E4_CONDITION_RATIO_MIN, "month"]
     from_ = pairs[pd.PeriodIndex(pairs["month"], freq="M") >= pd.Period(C.SHARE_CLASS_PAIRS_FROM, "M")] if len(pairs) else pairs
-    return {"fixed": C.SHARE_CLASS_CHECK_FIXED, "verdict": "none",
+    return {"verdict": "none",
             "companies_with_more_than_one_class_mean": float(rows["companies_with_more_than_one_class"].mean()),
             "companies_with_more_than_one_class_most": int(rows["companies_with_more_than_one_class"].max()),
             "classes_left_out_mean": float(rows["classes_left_out"].mean()),

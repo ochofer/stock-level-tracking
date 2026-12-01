@@ -24,7 +24,7 @@ from . import constants as C
 # the file's schema before any later notebook depends on it.
 COLUMNS = {
     "crsp_dsp500list": ("permno", "start", "ending"),
-    # Amended 19 November 2026: CRSP's count of the securities its index uses (`usdcnt`), for the diagnostic of
+    # CRSP's count of the securities its index uses (`usdcnt`), for the diagnostic of
     # notebook 04, and the amount after delisting and its payment date (`dlamt`, `dlpdt`), for the count of
     # partial-month returns of notebook 03 (CRSP's guide, pp. 30 and 102).
     "crsp_msp500": ("caldt", "vwretd", "vwretx", "sprtrn", "totval", "totcnt", "usdcnt"),

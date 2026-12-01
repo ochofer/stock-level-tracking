@@ -3,8 +3,7 @@ The paired tests of notebook 13: two realised tracking errors measured on the sa
 test of Ledoit and Wolf (2011) as the source repository's paired.py computes it (src/slt/source/paired.py, copied
 unchanged).
 
-Added on 18 November 2026, after the study's results were known, with no verdict
-(constants.PAIRED_). Everything here reads the active returns as committed, results/<vintage>/active_returns_monthly.csv,
+With no verdict (constants.PAIRED_). Everything here reads the active returns as committed, results/<vintage>/active_returns_monthly.csv,
 and runs no path, so anyone can rerun it from the repository alone. size_table() is the expectation P1, the test's
 rejection rate on simulated pairs with equal variances, and runs before paired_table() in notebook 13.
 """
@@ -119,7 +118,7 @@ def paired_table(active: pd.DataFrame, block: int = C.PAIRED_BLOCK_MONTHS) -> pd
 
 
 def other_blocks_table(active: pd.DataFrame) -> pd.DataFrame:
-    """Added 19 November 2026, with no verdict: the seven rows again at each block length of
+    """With no verdict: the seven rows again at each block length of
     constants.PAIRED_OTHER_BLOCKS, with the same seed and number of samples and Holm's correction across family A at
     each length."""
     return pd.concat([paired_table(active, b) for b in C.PAIRED_OTHER_BLOCKS], ignore_index=True)

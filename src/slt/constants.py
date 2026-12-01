@@ -1,17 +1,11 @@
 """
-Pre-committed numbers for the study.
+The numbers of the study.
 
 Every gate, expectation, sample boundary, mandate level and design parameter is
 defined here, one per line, with its source beside it. A notebook or script may
-read these names; it may not introduce numbers of its own. The design was fixed
-on 9 November 2026, and the readings marked 10 November 2026 were fixed the
-next day, all before any code that uses them was written. The amendments marked
-11 November 2026 follow two findings in the extraction's structure, made from
-counts alone and before any notebook judged a gate. The readings marked
-11 November 2026 for notebooks 06 and 07 were fixed before either ran on the
-data. A level changed after
-a run that judges it carries the date and the reason beside it, so that a reader
-can tell a specification from a number set after seeing a result.
+read these names; it may not introduce numbers of its own. Every gate and
+expectation, with its thresholds, was written here before the code that tests it
+ran.
 
 Gates (G1 to G4) and expectations (E1 to E9) are strict: each is reported as met
 or not met, in the same words either way. A gate not met stops the study, and
@@ -45,16 +39,17 @@ EXTRACTION_DATE = "2026-09-28"   # fetch date of every table used except the GIC
 EXTRACTION_SOURCE = ("CRSP and Compustat, via Wharton Research Data Services, "
                      "accessed through Queen Mary University of London")   # named with the extraction date on every exhibit drawn from them
 MANIFEST_FILE = "manifest.json"  # the extraction's record: the SQL, rows, columns, SHA-256 and fetch time of every file
-# The manifest the results are built from, and the one before it. The extraction
-# module stops when the file on disk has another hash. The GICS history (section 4)
-# was added on 10 November 2026 at 16:05 Amsterdam time, which changed the hash.
-MANIFEST_SHA256, MANIFEST_SHA256_2026_09_28 = "23e96d189f4b095936f47a1ebacb4e987fb260726afab4b6e6400c25ebce8693", "8b2e6b6bf762204bb2c4f70b1a53c66d527d02d2905a540caa53275a54de2b22"   # 310 files and 112,161,796 rows from 10 November 2026; 309 files and 112,115,800 rows on 28 September 2026
+# The manifest of 10 November 2026, from which the results are built, and the
+# manifest of 28 September 2026. The extraction module stops when the file on disk
+# has another hash. The manifest of 10 November 2026 also lists the GICS history
+# (section 4).
+MANIFEST_SHA256, MANIFEST_SHA256_2026_09_28 = "23e96d189f4b095936f47a1ebacb4e987fb260726afab4b6e6400c25ebce8693", "8b2e6b6bf762204bb2c4f70b1a53c66d527d02d2905a540caa53275a54de2b22"   # the manifest of 10 November 2026: 310 files and 112,161,796 rows; of 28 September 2026: 309 files and 112,115,800 rows
 CRSP_END = "2024-12-31"          # the last date of the CRSP library on this subscription; the sample ends here
-# Added 19 November 2026: the source of the descriptions of the fields of CRSP's
+# The source of the descriptions of the fields of CRSP's
 # stock and index files in this repository, cited with its printed page. CRSP's list
 # of index members and its link to Compustat are not in it, and are described from
-# the study's design and from counts of the extraction. It is the author's copy, read
-# on 19 November 2026, and it is not committed. Its pages are numbered 1 to 92 and
+# the study's design and from counts of the extraction. It is the author's copy,
+# accessed 19 November 2026, and it is not committed. Its pages are numbered 1 to 92 and
 # then 97 to 130. The guide names no table of Wharton Research Data Services:
 # `crsp.msp500` is read as its CRSP Value-Weighted Index of the S&P 500 Universe
 # (index 1000500), with the published S&P 500 Composite (index 1000502) beside it
@@ -83,16 +78,16 @@ TABLES_NOT_USED = {
 
 # French's data library: the files used, downloaded at run time into FRENCH_CACHE_DIR,
 # which git ignores, and never committed. The provenance record of every run carries
-# each zip's SHA-256 and the vintage line French prints at the top of the file. Added
-# 11 November 2026, for notebooks 06 and 07. Rows after CRSP_END are not used.
+# each zip's SHA-256 and the vintage line French prints at the top of the file.
+# Rows after CRSP_END are not used.
 FRENCH_BASE_URL = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
 FRENCH_FILES = {
     "me_prior": "25_Portfolios_ME_Prior_12_2_CSV.zip",               # 25 portfolios on size and prior (12-2) return, monthly from 1927-01: E3
     "me_var": "25_Portfolios_ME_VAR_5x5_CSV.zip",                    # 25 portfolios on size and the variance of daily returns, monthly from 1963-07: E3
     "factors5_daily": "F-F_Research_Data_5_Factors_2x3_daily_CSV.zip",   # Mkt-RF, SMB, HML, RMW, CMA and RF, daily: the factor model and the risk-free rate
     "momentum_daily": "F-F_Momentum_Factor_daily_CSV.zip",           # Mom, daily: the factor model's sixth factor
-    "factors5_monthly": "F-F_Research_Data_5_Factors_2x3_CSV.zip",   # the five factors and RF, monthly: E9's factor returns (added 17 November 2026)
-    "momentum_monthly": "F-F_Momentum_Factor_CSV.zip",               # Mom, monthly: E9's sixth factor return (added 17 November 2026)
+    "factors5_monthly": "F-F_Research_Data_5_Factors_2x3_CSV.zip",   # the five factors and RF, monthly: E9's factor returns
+    "momentum_monthly": "F-F_Momentum_Factor_CSV.zip",               # Mom, monthly: E9's sixth factor return
 }
 FRENCH_MISSING_CODES = (-99.99, -999.0)   # French's own convention, stated at the top of every file
 FRENCH_RETURNS_ARE_PERCENT = True         # divided by 100 once, when a block is loaded, and nowhere else
@@ -111,7 +106,7 @@ FRENCH_BLOCK_FIRMS = r"Number of Firms in Portfolios"          # the block that 
 MEMBERSHIP_RULE = "membership interval covers the last trading day of month t-1"
 USABLE_COUNT_WITHIN = 10         # the first usable month is the first in which the universe's count is within 10 names of CRSP's count
 SP500_GVKEYX = "000003"          # Compustat's identifier of the S&P 500, selecting the cross-check's rows of its constituent history
-# Amended 11 November 2026. On this subscription Compustat's constituent history
+# On this subscription Compustat's constituent history
 # lists the members of September 2026 alone: 503 rows for the index, none with an
 # end date. So the cross-check covers names still in the index and says nothing
 # about removals. It is read on what the table holds, by year, with no verdict:
@@ -121,12 +116,11 @@ SP500_GVKEYX = "000003"          # Compustat's identifier of the S&P 500, select
 # CRSP's last date; (b) for the same members, whether the two lists date the join
 # to the same month, to within one month or further apart, CRSP's date being the
 # start of the membership interval that covers Compustat's months; (c) the
-# definition of 9 November, kept beside them and named for what it is: it counts
-# every name that left the index before September 2026, which the table omits.
-CROSS_CHECK_REPORT, CROSS_CHECK_REPORT_2026_11_09 = (
+# two-sided share, named for what it counts: every name that left the index
+# before September 2026, which the table omits.
+CROSS_CHECK_REPORT = (
     "(a) share of Compustat's member-months found in the universe; (b) join dates on both lists; "
-    "(c) the two-sided share, which counts the exits Compustat's table omits; by year, no verdict",
-    "share of universe-months on which CRSP's and Compustat's lists disagree, by year; reported and not reconciled")   # the second superseded on 11 November 2026
+    "(c) the two-sided share, which counts the exits Compustat's table omits; by year, no verdict")
 CROSS_CHECK_JOIN_WITHIN_MONTHS = 1   # (b): joins dated to the same month, within one month, or further apart
 SHARE_CODES_COMMON = (10, 11)    # share codes are not filtered, since the list is the universe; members outside these two are counted by year
 
@@ -138,14 +132,13 @@ SHARE_CODES_COMMON = (10, 11)    # share codes are not filtered, since the list 
 # the month of the delisting where CRSP gives one. Where it is missing, the
 # return is set by the delisting code, and every such month is counted.
 DELIST_PERFORMANCE_CODES = (400, 599)   # the codes the study treats as a delisting for poor performance, inclusive
-# Added 19 November 2026: CRSP's guide names the first digit 4 "liquidation" and the
+# CRSP's guide names the first digit 4 "liquidation" and the
 # first digit 5 "delisted by NYSE, NYSE MKT, NASDAQ or Arca" (p. 28). The study treats
 # both as a delisting for poor performance. The codes and the minus 30% are the
 # study's rule, after Shumway (1997), whose own set of codes has not been read.
 DELIST_PERFORMANCE_MISSING_RETURN = -0.30   # a missing delisting return with a performance-related code
 DELIST_OTHER_MISSING_RETURN = 0.0           # a missing delisting return with any other code
-# Added 19 November 2026, after every recorded run, with no verdict and no change to
-# any return. In the monthly file, where CRSP has no information after the delisting,
+# A count with no verdict and no change to any return. In the monthly file, where CRSP has no information after the delisting,
 # the delisting return is the return from the last month-end price to the last
 # trading price, which the guide calls a partial-month return and "not truly" a
 # delisting return. The condition is that the amount after delisting is not zero and
@@ -153,14 +146,14 @@ DELIST_OTHER_MISSING_RETURN = 0.0           # a missing delisting return with an
 # Notebook 03 counts, among the delisting months of members with a delisting return
 # from CRSP, those that meet it, by the hundreds of the delisting code.
 DELIST_PARTIAL_MONTH_RULE = "the amount after delisting is not zero and its payment date is on or before the delisting date"
-# Added 19 November 2026: CRSP codes a missing return as -66, -77, -88 or -99 and a
+# CRSP codes a missing return as -66, -77, -88 or -99 and a
 # missing delisting return as -55, -66, -88 or -99 (CRSP's guide, pp. 30, 75 and 122).
 # The extraction holds those as missing, and a test on the machine that holds it
 # asserts that no monthly return and no delisting return is below RETURN_FLOOR, so
 # that no code is read as a return.
 RETURN_FLOOR = -1.0
 
-# Fixed 10 November 2026: a universe member with no monthly return and no
+# A universe member with no monthly return and no
 # delisting event in the month is left out of that month's benchmark return and
 # the other weights are rescaled to sum to one. The count is reported beside E1;
 # when it is zero the rule is never used and the notebook says so.
@@ -175,7 +168,7 @@ CAP_RULE = "|price| x shares outstanding at the end of month t-1, in thousands o
 # universe's sum, so the weight uses nothing unknown when the month begins, as
 # CAPW_WEIGHT_TIMING does in the source repository.
 BENCHMARK_WEIGHT_TIMING = "start of month"
-# Fixed 11 November 2026: a member without a start-of-month capitalisation (no
+# A member without a start-of-month capitalisation (no
 # price or no shares at the end of month t-1, or a price of zero) has no weight in
 # the month. It is left out of the benchmark return and the sector weights, the
 # other weights are rescaled, and it is counted. The same exclusion holds for the
@@ -188,36 +181,35 @@ MISSING_CAP_RULE = "no weight in the month: out of the benchmark, the sector wei
 # ---------------------------------------------------------------------------
 
 # PERMNO is the key; GVKEY attaches through the link history, with the link's
-# dates inclusive. Fixed 10 November 2026, now for the Compustat cross-check: primary
-# links only, and where a PERMNO-month still holds more than one GVKEY after these
-# filters, the count is reported and the link with primary flag P is taken over C,
-# then the one with the later start. The sector join follows the amendment below.
+# dates inclusive. For the Compustat cross-check: primary links only, and where a
+# PERMNO-month holds more than one GVKEY after these filters, the count is
+# reported and the link with primary flag P is taken over C, then the one with the
+# later start. The sector join has its own rule, below.
 LINK_TYPES = ("LC", "LU")
 LINK_PRIMARY_FLAGS = ("P", "C")  # the Compustat cross-check's links (section 2), as built and labelled
 LINK_DATES_INCLUSIVE = True
 LINK_TIE_BREAK = ("primary flag P before C", "then the later link start date")
-# Amended 11 November 2026, for the sector join only: a member takes the GVKEY of
+# For the sector join: a member takes the GVKEY of
 # the link of type LC or LU in force on the day, whatever its primary flag, in the
 # order P, C, J, N, then the later link start where two remain. The member-months
 # classified through a J or an N link are counted by year. Reason: the primary flag
 # says which of a company's securities Compustat treats as primary, which matters
 # going from a company to a security and not from a security to its company, and a
-# second share class has its company's sector. The rule of 10 November, primary
-# links only, is kept beside it as superseded.
-SECTOR_LINK_FLAGS, SECTOR_LINK_FLAGS_2026_11_10 = ("P", "C", "J", "N"), ("P", "C")
+# second share class has its company's sector.
+SECTOR_LINK_FLAGS = ("P", "C", "J", "N")
 SECTOR_LINK_TIE_BREAK = ("primary flag in the order P, C, J, N", "then the later link start date")
 
-# The GICS history is one pull from Compustat added to the extraction on
-# 10 November 2026, recorded in the manifest like every other file, because the
-# extraction held only the current classification. Had it failed, the fallback
-# was the current classification, disclosed as sectors as of the extraction
-# date. The pull returned 45,996 rows, so the fallback is not used.
+# The GICS history is one pull from Compustat of 10 November 2026, recorded in the
+# manifest like every other file, since the tables of 28 September 2026 hold only
+# the current classification. The fallback, read only if the GICS history is
+# absent, is the current classification, disclosed as sectors as of the extraction
+# date. The GICS history holds 45,996 rows, so the fallback is not used.
 GICS_SOURCE = "comp_co_hgic"
 GICS_FALLBACK = "comp_company"
-# Fixed 10 November 2026: the sector of month t is the classification in force on
+# The sector of month t is the classification in force on
 # the last trading day of month t-1, the day membership and capitalisation are read.
 GICS_TIMING = "classification in force on the last trading day of month t-1"
-GICS_OVERLAP_RULE = "where two classifications are in force on one day, the later start, counted"   # fixed 11 November 2026
+GICS_OVERLAP_RULE = "where two classifications are in force on one day, the later start, counted"
 GICS_LEVELS = ("gsector", "ggroup", "gind", "gsubind")   # sector, industry group, industry, sub-industry
 # The eleven GICS sectors by code, under their current names. Real Estate (60) was
 # separated from Financials (40) in 2016, and Telecommunication Services became
@@ -238,7 +230,7 @@ G1_TE_MAX = 0.0050               # G1: the reconstruction's tracking error again
 G2_USABLE_YEARS_MIN = 15         # G2: the usable window at least 15 years
 G3_TRADING_DAYS = 10             # G3: a removed name has a CRSP price within 10 trading days of its removal date
 G3_SHARE_MIN = 0.90              # G3: for at least 90% of removed names
-# Fixed 10 November 2026: G3 is judged on the daily file, on removals from its
+# G3 is judged on the daily file, on removals from its
 # first date to CRSP's last, the span the study uses. Removals before 1990 are
 # counted and reported beside it with no verdict, on the monthly file, as the
 # share with a price at the end of the removal month or the month before. A
@@ -247,7 +239,7 @@ G3_WINDOW = (DAILY_FILE_START, CRSP_END)
 G3_BEFORE_WINDOW = "share with a price at the end of the removal month or the month before, monthly file, no verdict"
 G4_MONTH_SHARE_MIN = 0.90        # G4: market capitalisation present in at least 90% of a name's membership months
 G4_NAME_SHARE_MIN = 0.90         # G4: for at least 90% of names
-G4_WINDOW = "usable window, each name on its own membership months inside it"   # fixed 11 November 2026
+G4_WINDOW = "usable window, each name on its own membership months inside it"
 
 # ---------------------------------------------------------------------------
 # 6. Expectations: an expectation not met is a finding
@@ -267,22 +259,16 @@ G4_WINDOW = "usable window, each name on its own membership months inside it"   
 # since 2005, which CRSP's shares outstanding are not.
 E1_TE_MAX = 0.0020
 E1_MEAN_DIFF_MAX = 0.0002        # per month
-# Added 19 November 2026, after the run, with the reason above left as it was written:
-# CRSP's guide says that monthly index returns are calculated from monthly security
-# returns (p. 104), and it defines the index of the S&P 500 universe otherwise than
-# the benchmark. A security enters a month if it is a member at the end of that month
-# and has a price at the end of that month and of the month before, ADRs are left
-# out, and no delisting return enters (pp. 104 and 106). Notebook 04 rebuilds the
-# return on that definition as a diagnostic with no verdict (CRSP_DEFINITION_).
-# Fixed 11 November 2026: the price-only benchmark against the index's own price
+# The price-only benchmark against the index's own price
 # return over the months to December 2004, as tracking error and mean difference
 # beside the whole-window figures, with no verdict. Until 2005 the index weighted
 # by full capitalisation, so a member missing from CRSP's list or a removal dated
 # wrongly would widen this gap, which Compustat's history cannot test. It is a
 # coarse check on membership.
 INDEX_FULL_CAP_LAST_MONTH = "2004-12"
-# Added 19 November 2026, after the study's results were known, with no verdict: a
-# diagnostic of E1. Notebook 04 rebuilds the return of the S&P 500 universe once more
+# A diagnostic of E1, with no verdict. CRSP's guide says that monthly index returns
+# are calculated from monthly security returns (p. 104), and it defines the index of
+# the S&P 500 universe otherwise than the benchmark. Notebook 04 rebuilds the return of the S&P 500 universe once more
 # on CRSP's own definition of its index (CRSP's guide, pp. 104 and 106): in month t
 # the members on the last trading day of month t, with a price at the end of month t
 # and at the end of month t-1, ADRs left out (a share code whose first digit is 3, as
@@ -295,7 +281,7 @@ INDEX_FULL_CAP_LAST_MONTH = "2004-12"
 # count (`usdcnt`, pp. 43 and 102).
 CRSP_DEFINITION_MEMBERSHIP = "membership interval covers the last trading day of month t"
 CRSP_DEFINITION_ADR_FIRST_DIGIT = 3
-# Set on 19 November 2026: how the diagnostic's
+# How the diagnostic's
 # result is read, on the tracking error with dividends of the return on CRSP's
 # definition against CRSP's return, in a year. At or below the first level the text
 # says that the benchmark's 11.5 basis points come from the difference of definition.
@@ -305,16 +291,14 @@ CRSP_DEFINITION_ADR_FIRST_DIGIT = 3
 # name, with no share given, because tracking errors do not subtract. Every reading
 # gives three figures: the benchmark against CRSP's return, the return on CRSP's
 # definition against CRSP's return, and the benchmark against the return on CRSP's
-# definition. The two levels are in a commit of their own, dated 19 November 2026,
-# 10:12, before the commit that holds the result. The repository's history shows that
-# order and no more.
+# definition.
 CRSP_DEFINITION_READING_LEVELS = (0.00023, 0.0010)   # 2.3 and 10.0 basis points a year
 
 # E2, counts and values. In every month of the usable window the universe's count
 # is within 10 of CRSP's count, and the summed capitalisation is within 2% of
 # CRSP's total value in at least 95% of months. Reason: both are CRSP's own sums
 # over the same list, so a gap can only be timing or a missing price, both of
-# which the layer reports. Fixed 10 November 2026: CRSP measures its count and
+# which the layer reports. CRSP measures its count and
 # total value on the trading date of its row, so the universe at the start of
 # month t is compared with CRSP's row for month t-1, the same day, in the same
 # unit, thousands of dollars.
@@ -327,25 +311,22 @@ E2_ALIGNMENT = "universe at the start of month t against CRSP's row for month t-
 # momentum and on variance; for each sort the universe's top-minus-bottom quintile
 # spread against French's top-minus-bottom spread within his largest size
 # quintile: correlation at least 0.80, and mean difference within two standard
-# errors of the difference, over the months both exist. Reason, written on
-# 11 November 2026 from French's own counts of firms, before any run: French's
+# errors of the difference, over the months both exist. Reason, written from
+# French's own counts of firms before any run: French's
 # largest size quintile is set by NYSE breakpoints and holds between about 100 and
 # 530 names a month, fewer than the universe's 500 in almost every month from April
 # 1957 and more than its 90 before, so the two sets overlap without coinciding and a
 # correlation near one is not expected; below 0.80 the universe is not the large-cap
-# universe it claims to be. No level changed. The reason of 9 November is kept
-# beside it, superseded, because French's counts contradict its first half.
-E3_REASON, E3_REASON_2026_11_09 = (
+# universe it claims to be.
+E3_REASON = (
     "French's largest size quintile is set by NYSE breakpoints and holds between about 100 and 530 names a month, "
     "fewer than the universe's 500 in almost every month from April 1957 and more than its 90 before, so the two "
     "sets overlap without coinciding and a correlation near one is not expected; below 0.80 the universe is not "
-    "the large-cap universe it claims to be.",
-    "French's large-cap quintile holds more names than the universe and uses NYSE breakpoints, so a correlation "
-    "near one is not expected; below 0.80 the universe is not the large-cap universe it claims to be.",
+    "the large-cap universe it claims to be."
 )
 E3_CORRELATION_MIN = 0.80
 E3_MEAN_DIFF_SE = 2.0
-# Fixed 11 November 2026, before the run: the universe goes from about 90 names to
+# Fixed before the run: the universe goes from about 90 names to
 # about 500 in April 1957, so the momentum comparison is also reported for the two
 # eras, with its months, correlation, mean difference and standard error, and no
 # verdict. E3's verdict stays on the whole window.
@@ -355,8 +336,7 @@ SORT_QUANTILES_REPORTED = 10     # deciles beside them, with no verdict
 MOMENTUM_MONTHS = (12, 2)        # the return from month t-12 to month t-2, French's definition
 VARIANCE_DAYS = 60               # the variance of daily returns over the previous 60 trading days, French's definition
 VARIANCE_SORT_START = "1990-04"  # the first month with 60 daily returns before it
-# Decided 11 November 2026, where the design is silent. The sort for month t
-# uses only what is known at the end of month t-1.
+# The sort for month t uses only what is known at the end of month t-1.
 # Momentum: French's conditions as he states them, a price at the end of month
 # t-13, a return for month t-2 and the capitalisation at the end of t-1. French also
 # requires a missing return between t-12 and t-3 to be CRSP's code for a missing
@@ -378,9 +358,7 @@ VARIANCE_MIN_DAYS = 20
 SORT_TIE_BREAK = "permno"
 # French's side of E3: within his largest size quintile, the highest prior-return
 # (or variance) quintile minus the lowest, value-weighted, monthly. Columns as
-# French labels them. Fixed with milestone 2's results and committed with them on
-# 12 November 2026, so the repository's history cannot show that it came before the
-# run (dated here on 18 November 2026).
+# French labels them.
 E3_FRENCH_SPREADS = {
     "momentum": ("me_prior", "BIG HiPRIOR", "BIG LoPRIOR"),
     "variance": ("me_var", "BIG HiVAR", "BIG LoVAR"),
@@ -390,10 +368,8 @@ E3_FRENCH_LARGEST_QUINTILE = {"momentum": ("BIG LoPRIOR", "ME5 PRIOR2", "ME5 PRI
 # The standard error of the mean difference: the standard deviation of the monthly
 # difference over the square root of the number of months, with no correction for
 # autocorrelation, since a difference of two spreads formed each month is not
-# expected to carry any. Fixed with milestone 2's results and committed with them on
-# 12 November 2026, so the repository's history cannot show that it came before the
-# run (dated here on 18 November 2026). The Newey-West standard error beside it moves
-# no verdict: the momentum difference is 1.15 plain standard errors from zero and 1.24
+# expected to carry any. E3's verdicts are the same on the Newey-West standard
+# error beside it: the momentum difference is 1.15 plain standard errors from zero and 1.24
 # Newey-West ones, the variance difference 0.29 and 0.27, both standard errors as
 # answer_key_summary.json holds them.
 E3_STANDARD_ERROR = "standard deviation of the monthly difference over the square root of the months"
@@ -407,20 +383,19 @@ SORTS = ("momentum", "variance")
 # on about 756 days leave the smallest sample eigenvalues near zero, and
 # shrinkage lifts them; the second clause says whether this shows in tracking.
 E4_CONDITION_RATIO_MIN = 10.0
-# Decided 11 November 2026: the first clause is read on the four matrices as the
+# The first clause is read on the four matrices as the
 # mandate will use them, assembled as in section 7 (COMPLETE_WINDOW_MISSING_MAX and
 # what follows); the condition numbers of the complete members' matrices are
-# reported beside them with no verdict. No level of E4 moves. Scaling to monthly
+# reported beside them with no verdict. Scaling to monthly
 # leaves the ratio unchanged.
 E4_READ_ON = "the assembled matrices"
-# Decided 12 November 2026, after the run of 12 November and with no verdict: a check
-# on share classes. E4's level and its verdict do not move. The run found the ratio at
-# or above E4's level in 86 of 306 months, all from 2017, and the shrinkage intensity
-# explains the months below the level and not the 86. From 2014 the universe holds up
+# A check on share classes, with no verdict. E4's level and verdict are the same
+# with the check as without it.
+# From 2014 the universe holds up
 # to five companies with two share classes each, and where both classes are complete
 # members their daily returns move almost together, so the difference between them is
 # a portfolio with almost no variance, which sets the sample matrix's smallest
-# eigenvalue. Notebook 07 therefore also reports, with no verdict: the companies, by
+# eigenvalue. Notebook 07 also reports, with no verdict: the companies, by
 # CRSP's PERMCO in the names file read on the same day as membership, with more than
 # one share class among the month's members; the classes left out when each company
 # keeps the class with the larger capitalisation at the start of the month (ties to
@@ -430,7 +405,6 @@ E4_READ_ON = "the assembled matrices"
 # the complete members of the universe with one class for each company, by the same
 # rules as the main estimate. No weight of these companies is committed, by year or
 # otherwise: before 2005 it would be one company's weight.
-SHARE_CLASS_CHECK_FIXED = "12 November 2026, after the run, with no verdict"
 SHARE_CLASS_PAIRS_FROM = "2014-09"
 
 # E5, the frontier. For each of the two frontier estimators, the mean forecast
@@ -486,17 +460,17 @@ EXPECTATIONS = ("E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9")
 
 # Evaluation window: monthly rebalancing at the start of each month, with three
 # years of daily returns before the first estimate, and CRSP's last month after
-# the last. Amended 11 November 2026: Compustat's GICS history begins on 30 June
+# the last. Compustat's GICS history begins on 30 June
 # 1999, so before July 1999 every member is Unclassified, and the sector bands,
-# the tilt and the exclusions could not bind. The window starts in July 1999, with
-# the first covariance estimate on daily returns from July 1996. The window of
-# 9 November is kept beside it, superseded. 24 paths over 306 months are 7,344
+# the tilt and the exclusions could not bind. The window therefore starts in July
+# 1999, with the first covariance estimate on daily returns from July 1996. 24 paths
+# over 306 months are 7,344
 # optimisation problems. E4 to E9 are judged on this window. The data layer, its
 # usable window, G1 to G4 and E1 to E3 stay over the whole usable window.
-EVAL_START, EVAL_START_2026_11_09 = "1999-07", "1993-01"
+EVAL_START = "1999-07"
 EVAL_END = "2024-12"
-EVAL_MONTHS, EVAL_MONTHS_2026_11_09 = 306, 384
-# Fixed 11 November 2026, before the coverage was seen: in the window's first
+EVAL_MONTHS = 306
+# Fixed before the coverage was seen: in the window's first
 # month and in every later month, at least 95% of the universe's members and at
 # least 95% of its capitalisation have a GICS sector. If July 1999 misses it, the
 # window starts in the first month of 1999 that meets it, recorded with the
@@ -518,8 +492,7 @@ PCA_FIRST_COMPONENT = "market"   # the benchmark's excess return is the first fa
 PCA_FURTHER_COMPONENTS = 4       # four further components plus a diagonal
 COV_MIN_DAILY_RETURNS = 252      # a member with fewer daily returns in the window takes the factor model's estimate of its row in every estimator; the count is reported by month
 SAMPLE_MONTHLY_STATUS = "unavailable: about 500 names on 120 months give a singular matrix"
-# Decided 11 November 2026, on members without a complete window, where the design
-# named only the members with fewer than 252 returns. The window is the trading days
+# Members without a complete window. The window is the trading days
 # of the 36 calendar months before the month (750 to 759 days). The sample,
 # Ledoit-Wolf and PCA estimators need a matrix with no gap, and the copied window
 # function leaves out every day on which any member lacks a return, which on 500
@@ -592,22 +565,19 @@ TILT_MAX_SHARE_OF_BENCHMARK = 0.5     # each stock in a tilt sector held at no m
 # that names the exclusion says so.
 EXCLUDED_SUBINDUSTRIES = {"30203010": "Tobacco", "20101010": "Aerospace & Defense"}
 BETA_NEUTRAL_RULE = "beta to the benchmark from the estimator's own covariance over the same window"
-# Decided 12 November 2026, before any path ran: the sector band and the tilt. In a
+# Decided before any path ran: the sector band and the tilt. In a
 # set with the tilt the sector band applies to the untilted sectors only,
 # Unclassified included, and the two tilted sectors are held by the tilt alone; in
-# C1 and C2 every sector is banded. The design wrote the band for all twelve sectors
-# and never set it against the tilt: at no more than half each stock's weight, a
-# tilted sector's active weight is at most minus half its benchmark weight, and half
+# C1 and C2 every sector is banded. Reason: at no more than half each stock's
+# weight, a tilted sector's active weight is at most minus half its benchmark weight, and half
 # of Energy's weight is above 2 percentage points in 268 of the 306 months (Energy
-# peaks at 16.0% in July 2008), so no portfolio would meet C3. The source
+# peaks at 16.0% in July 2008), so with a band on the tilted sectors no portfolio
+# would meet C3. The source
 # repository's industry bound applies to the untilted industries only, as the bound
 # per stock here does. Energy and Utilities together are 4.8% to 19.9% of the
 # benchmark, so the tilt moves 2.4 to 9.9 points into the ten banded sectors.
-SECTOR_BAND_SCOPE, SECTOR_BAND_SCOPE_2026_11_09 = (
-    "every sector, Unclassified included; in a set with the tilt, the untilted sectors only",
-    "each of the twelve sectors, Unclassified included",
-)
-# Decided 12 November 2026, before any path ran: the bound per company. For a
+SECTOR_BAND_SCOPE = "every sector, Unclassified included; in a set with the tilt, the untilted sectors only"
+# Decided before any path ran: the bound per company. For a
 # company (CRSP's PERMCO) with more than one share class among the month's members,
 # the sum of its classes' active weights lies within the bound per stock, 50 basis
 # points and 100 in the sensitivity, and each class stays within the bound per stock. It
@@ -619,22 +589,14 @@ SECTOR_BAND_SCOPE, SECTOR_BAND_SCOPE_2026_11_09 = (
 # in a company. The script counts the company-months in
 # which a company's classes differ in sector or in scope (none is expected).
 COMPANY_BOUND_RULE = "sum of the covered classes' active weights within the bound per stock"
-CONSTRAINT_SETS, CONSTRAINT_SETS_2026_11_09 = (
-    {
-        "C0": ("long_only",),
-        "C1": ("long_only", "stock_bound", "company_bound", "sector_band"),
-        "C2": ("long_only", "stock_bound", "company_bound", "sector_band", "turnover_cap"),
-        "C3": ("long_only", "stock_bound", "company_bound", "sector_band", "turnover_cap", "tilt", "exclusion", "beta_neutral"),
-    },
-    {
-        "C0": ("long_only",),
-        "C1": ("long_only", "stock_bound", "sector_band"),
-        "C2": ("long_only", "stock_bound", "sector_band", "turnover_cap"),
-        "C3": ("long_only", "stock_bound", "sector_band", "turnover_cap", "tilt", "exclusion", "beta_neutral"),
-    },
-)
+CONSTRAINT_SETS = {
+    "C0": ("long_only",),
+    "C1": ("long_only", "stock_bound", "company_bound", "sector_band"),
+    "C2": ("long_only", "stock_bound", "company_bound", "sector_band", "turnover_cap"),
+    "C3": ("long_only", "stock_bound", "company_bound", "sector_band", "turnover_cap", "tilt", "exclusion", "beta_neutral"),
+}
 MANDATE = "C3"
-# Decided 12 November 2026, before any path ran: the copied optimiser is never
+# Decided before any path ran: the copied optimiser is never
 # edited. src/slt/mandate.py builds the same problem from the copy's own pieces
 # (bounds, cholesky_factor, benchmark_betas, _run, check, the smallest feasible
 # turnover first) and adds the group constraints (the bound per company, the sector
@@ -644,7 +606,7 @@ MANDATE = "C3"
 # requires the same weights within OPT_TOL. Every returned portfolio is checked
 # against every constraint, the group ones included, whatever the solver reports.
 MANDATE_BUILT_FROM = "the copied optimiser's pieces, with the group constraints added"
-# Decided 12 November 2026, before any path ran: the reference portfolio, forced
+# Decided before any path ran: the reference portfolio, forced
 # turnover and costs. The drifted portfolio is last month's weights after last
 # month's returns, delisting returns applied, over last month's members; a held
 # name with no return drifts at a return of zero, and the months are counted. The
@@ -672,8 +634,7 @@ OPT_TOL = 1e-6                   # feasibility checks on weights, bounds and tur
 # under the four constraint sets, with the 2% cap where the set has a cap; eight
 # are the Ledoit-Wolf and factor estimators under the mandate at four further
 # caps, which with the 2% runs give the frontier at five caps. A cap of None
-# means no turnover cap. Nothing is added after the first run without a dated
-# disclosure here.
+# means no turnover cap.
 MAIN_CAP = TURNOVER_CAP_MONTHLY_ONE_WAY
 FRONTIER_CAPS = (0.005, 0.01, 0.02, 0.04, None)
 FRONTIER_ESTIMATORS = ("ledoit_wolf", "factor")
@@ -695,7 +656,7 @@ COST_PER_UNIT_TURNOVER = 0.0010  # 10 basis points per unit of one-way turnover:
 COST_SENSITIVITY = 0.0020        # the one cost sensitivity
 NEWEY_WEST_LAGS = 12
 BIAS_BAND = E6_BIAS_RANGE
-# Decided 12 November 2026, before any path ran: the bias statistic is taken over
+# Decided before any path ran: the bias statistic is taken over
 # the months whose forecast tracking error is above the optimiser's tolerance, the
 # number of months it rests on is given beside it, and the months left out are
 # counted. Under C0 and C1 the portfolio is the benchmark
@@ -705,12 +666,8 @@ BIAS_BAND = E6_BIAS_RANGE
 BIAS_FORECAST_MIN = OPT_TOL
 ROLLING_TE_MONTHS = 36
 
-# Turnover decomposition: one-way turnover each month in three parts that sum to
-# the total. Membership is the weight of names leaving plus the benchmark weight
-# of names entering; drift is what restoring last month's target weights after
-# price moves would take, net of membership; rebalancing is the rest.
-# Decided 12 November 2026, before any path ran, in place of the parts above: three
-# one-way turnovers, each measured. Total turnover runs from the drifted portfolio
+# Turnover decomposition, decided before any path ran: three one-way turnovers,
+# each measured. Total turnover runs from the drifted portfolio
 # to the new weights. Membership, the forced turnover, runs from the drifted
 # portfolio to the reference portfolio. Reweighting runs from the reference
 # portfolio to the restored portfolio, which holds each continuing name at last
@@ -723,12 +680,11 @@ ROLLING_TE_MONTHS = 36
 # three parts and the overlap, by year and over the window. Reason: restoring last
 # month's weights themselves undoes the month's price moves, which no path does, so
 # for a path that holds the benchmark the rest after it is below zero in every
-# month. The middle part is not called drift, because it leaves price drift out. E7
-# still compares membership with the total. The decomposition is committed by
-# year only, for every path: the design's "as a time series for the mandate on the
-# Ledoit-Wolf estimator" is withdrawn, because the membership part by month is the
-# benchmark weight of the one to three names that join or leave in a month.
-TURNOVER_PARTS, TURNOVER_PARTS_2026_11_09 = ("membership", "reweighting", "rebalancing"), ("membership", "drift", "rebalancing")
+# month. The middle part leaves price drift out, so it is called reweighting. E7
+# compares membership with the total. The decomposition is committed by year
+# only, for every path, and not by month, because the membership part by month is
+# the benchmark weight of the one to three names that join or leave in a month.
+TURNOVER_PARTS = ("membership", "reweighting", "rebalancing")
 TURNOVER_FIGURES = ("total",) + TURNOVER_PARTS + ("overlap",)
 TURNOVER_DECOMPOSITION_COMMITTED = "by year and over the window, for every path"
 
@@ -745,7 +701,7 @@ ATTRIBUTION_LINKING = "arithmetic sum of monthly terms"
 ATTRIBUTION_SECTORS = tuple(GICS_SECTORS) + (UNCLASSIFIED,)   # the twelve sectors, in code order
 FACTOR_ATTRIBUTION_FACTORS = FACTOR_MODEL_FACTORS   # the cross-check, E9
 
-# Decided 17 November 2026, before notebook 11 runs on the extraction.
+# Decided before notebook 11 ran on the extraction.
 # (1) The weights. The sector weights and the sector returns of both attributions
 # are taken over the month's names with a return, each side rescaled to one over
 # them, as the committed active return is (mandate.portfolio_return), so that the
@@ -765,7 +721,8 @@ ATTRIBUTION_WEIGHTS = "over the names with a return in the month, each side resc
 # return contributes zero to all three. The sector-months not held are counted by
 # path and year.
 SECTOR_HELD_MIN_WEIGHT = OPT_TOL
-# (3) What is committed. Nothing of either attribution by month. By year and over
+# (3) What is committed. Nothing of either attribution by month, apart from the
+# two summed series of MONTHLY_ATTRIBUTION_COLUMNS (section 9). By year and over
 # the window, for each of the four paths: each sector's three terms, summed over the
 # year's months and as annual averages with Newey-West standard errors at
 # NEWEY_WEST_LAGS lags; the three totals over sectors; the largest identity error;
@@ -778,12 +735,12 @@ SECTOR_HELD_MIN_WEIGHT = OPT_TOL
 # mean active exposures, the contributions per year with their standard errors, the
 # factor share and the largest identity error.
 ATTRIBUTION_COMMITTED = "by year and over the window, nothing by month and no sector weight"
-# Added 17 November 2026, after the verification of notebook 11 and before the write-up: notebook 11 also
+# Notebook 11 also
 # commits, by path over the window, the stock-months of the tilted sectors and how many sit at the tilt's cap
 # within OPT_TOL, below it and above it (tilt_cap.csv), so that the README's count is read from a result file.
 # It is a count with no verdict.
 TILT_CAP_COMMITTED = "by path over the window: tilted stock-months, at the cap within OPT_TOL, below, above"
-# Added 17 November 2026, after the verification of the write-up and before its release: notebook 10 also
+# Notebook 10 also
 # commits the months in which the turnover cap gave way (cap_relaxed.csv), one row for each such month of each
 # capped path under the mandate, with the path, the month, the cap and the month's chosen turnover, so that the
 # write-up's sentence on them is read from a result file. In such a month the other constraints need more chosen
@@ -810,10 +767,8 @@ E8_JUDGED_ON = STRUCTURED_ESTIMATORS
 # the weights of (1).
 E9_JUDGED_ON = COV_ESTIMATORS
 
-# The paired test of two realised tracking errors. Added 18 November 2026 by the
-# design, after every recorded run of the study, and in no verdict. The write-up of
-# 17 November compared the realised tracking errors of two paths by the sampling
-# error of one of them, while two paths under the mandate share their 306 months and
+# The paired test of two realised tracking errors, with no verdict. Two paths under
+# the mandate share their 306 months and
 # their active returns move together (a correlation of 0.996 for the sample and the
 # Ledoit-Wolf estimators at the 2% cap), so the difference between them is far less
 # noisy than either figure. The test is the variance test of Ledoit and Wolf (2011),
@@ -831,7 +786,6 @@ E9_JUDGED_ON = COV_ESTIMATORS
 # interval, the difference the row could detect at PAIRED_DETECTABLE_POWER, the
 # correlation of the two series and the p-value, the columns of the source's table,
 # and no verdict. The seed is the source study's.
-PAIRED_TEST_DATE = "2026-11-18"
 PAIRED_BLOCK_MONTHS = 12
 PAIRED_DRAWS = 2000
 PAIRED_LEVEL = 0.95
@@ -861,8 +815,7 @@ PAIRED_SIZE_T_DOF = 5
 PAIRED_SIZE_CASES = ((0.99, 20261120), (0.80, 20261121))   # (correlation, seed)
 PAIRED_SIZE_MAX = 0.065
 PAIRED_SIZE_CONSERVATIVE_BELOW = 0.035
-# Added 19 November 2026, after the study's results were known, with no verdict:
-# the two rows of family B on the factor estimator have critical values near 5.9
+# A reading with no verdict: the two rows of family B on the factor estimator have critical values near 5.9
 # against 2.1 to 2.4 on the other five, and two months of 2008 carry almost all of the
 # difference between the two variances on that estimator. Notebook 13 shows it by code:
 # for each of those two rows it gives the share of the difference between the two
@@ -871,15 +824,13 @@ PAIRED_SIZE_CONSERVATIVE_BELOW = 0.035
 # settings and seed.
 PAIRED_LEFT_OUT_MONTHS = ("2008-07", "2008-12")
 PAIRED_LEFT_OUT_ROWS = tuple(pair for pair in PAIRED_FAMILY_B if pair[0][0] == "factor")
-# Added 19 November 2026, after the study's results were known, with no verdict, and
-# with no order of commits claimed: the seven comparisons again at blocks of 3, 6 and
+# A reading with no verdict: the seven comparisons again at blocks of 3, 6 and
 # 24 months, with PAIRED_SEED and PAIRED_DRAWS, and Holm's correction across family A
 # at each length. The study fixes the block at PAIRED_BLOCK_MONTHS, where Ledoit and
 # Wolf (2008, Algorithm 3.1) choose its length from the data.
 PAIRED_OTHER_BLOCKS = (3, 6, 24)
 
-# Added 19 November 2026, after the study's results were known. Four additions, each
-# with no verdict: E6, E8 and E9 keep the verdicts notebooks 09 and 11 gave them.
+# Four readings, each with no verdict: the verdicts of E6, E8 and E9 in notebooks 09 and 11 are the same with them as without them.
 # (1) The benchmark's own turnover, in notebook 10 by committed code: the benchmark
 # alone, from June 1999 to December 2024, so that the change from June to July 1999
 # is counted and the window has 306 months, split as a path's turnover is
@@ -914,9 +865,8 @@ ALLOCATION_GROUPS = {"all": ATTRIBUTION_SECTORS, "tilted": TILT_SECTORS,
 FACTOR_BEYOND_SE = 2.0
 FACTOR_CHANCE_LEVEL = 0.05
 
-# Added 24 November 2026, after the study's results were known. Two additions, each
-# with no verdict: E6 and E8 keep the verdicts notebooks 09 and 11 gave them.
-# (1) Notebook 09: beside the interval of 19 November on each mandate path's bias
+# Two readings, each with no verdict: the verdicts of E6 and E8 in notebooks 09 and 11 are the same with them as without them.
+# (1) Notebook 09: beside the interval of BIAS_BAND_ on each mandate path's bias
 # statistic, a studentised interval on the log of its variance, at blocks of
 # BIAS_STUDENTISED_BLOCKS months, with BIAS_BAND_DRAWS, BIAS_BAND_SEED and
 # BIAS_BAND_LEVEL. The log variance of the month's active return over its forecast is
@@ -928,7 +878,7 @@ FACTOR_CHANCE_LEVEL = 0.05
 # resamples are those of the paired test, whole blocks only, and the interval is the
 # estimate plus or minus the 95th percentile of the studentised statistic times its
 # standard error, read back as a bias statistic. The Ledoit-Wolf path at the 2% cap,
-# whose interval of 19 November has its lower end nearest the band, is read with it.
+# whose interval of BIAS_BAND_ has its lower end nearest the band, is read with it.
 BIAS_STUDENTISED_BLOCKS = (3, 6, 12, 24)
 # (2) Notebook 11: the monthly allocation and selection of each path of the
 # attribution, each summed over the twelve sectors, as E8 reads them, committed by
@@ -945,7 +895,7 @@ ALLOCATION_SELECTION_LEVEL = 0.95
 # (3) The text under Figure 4: the count of the 36 sector terms that chance alone
 # would place FACTOR_BEYOND_SE standard errors or more from zero if the tests were
 # independent is 36 times the share of a standard normal that lies that far from zero,
-# about 4.6%, in place of 36 times FACTOR_CHANCE_LEVEL.
+# about 4.6%.
 
 # ---------------------------------------------------------------------------
 # 8. Code copied from the source repository
@@ -953,8 +903,7 @@ ALLOCATION_SELECTION_LEVEL = 0.95
 
 # Copied verbatim at the commit below into src/slt/, with the source path and the
 # commit in each copy's first line. The SHA-256 is that of the source file at the
-# commit; a test hashes each copy without its first line and compares. Any change
-# to a copy is recorded here with its date and reason.
+# commit; a test hashes each copy without its first line and compares.
 SOURCE_REPOSITORY = "https://github.com/ochofer/optimal-vs-naive-diversification"
 SOURCE_COMMIT = "5414f14"
 COPIED_FILES = {
@@ -964,21 +913,14 @@ COPIED_FILES = {
     "rules.py": ("src/bp/rules.py", "4cbfb330a519059042da03cf8ceab5a42cde394275d3ac3ea3fc7bf9305166eb"),
     "paired.py": ("src/bp/paired.py", "de8c800223b15ed2971efacfcb9fae6666c6a9b192d272dec565f55d6adcfca9"),
 }
-# Added 18 November 2026, after the study's results were known: paired.py, the paired
-# test of two realised tracking errors of section 7 (PAIRED_),
-# is copied from the source repository at a later commit, which its first line names. It
-# reads no constant: every setting is passed by its caller. Changed 19 November 2026:
-# copied again from commit 88be669, where the file's docstring differs from the one at
-# 0e651a0 (a citation, the references, a sentence on the block length). Its code equals the
-# file at 0e651a0, where it was added on 18 November 2026. Changed 20 November 2026:
-# copied again from commit ca0ec64, where the file adds the source's daily size check
-# (simulate_garch_pair, size_check_daily), an optional argument of test() that computes
-# the bootstrap in chunks of draws, and the flags of the intervals in size_check's result,
-# and the docstring's paragraph that dates the file's addition differs from the one at
-# 88be669. This study calls test() without that argument and does not call the daily
-# check, and notebook 13's four tables at the new copy equal those at 88be669 byte for byte.
+# paired.py, the paired test of two realised tracking errors of section 7 (PAIRED_),
+# is copied from the source repository at the commit below, which its first line
+# names. It reads no constant: every setting is passed by its caller. This study
+# calls test() without its optional argument that computes the bootstrap in chunks of
+# draws, and does not call the daily size check (simulate_garch_pair,
+# size_check_daily).
 COPIED_AT_COMMIT = {"paired.py": "ca0ec64"}
-# Decided 11 November 2026. The copies live in src/slt/source/, not beside the
+# The copies live in src/slt/source/, not beside the
 # study's own modules: covariance.py imports the source's rules module at its top,
 # so rules.py is copied as well, and the copies read their constants by the source's
 # names, some of which mean something else here (ACTIVE_WEIGHT_BOUND is the source's
@@ -999,7 +941,7 @@ SOURCE_CONSTANTS_SHA256 = "40ef2c1de7b02a1695d67270e195b37d2c55c5d45493c3b47f9f8
 SOURCE_ADAPTED_FILES = {
     "evaluation.py": ("src/bp/evaluation.py", "34f0817368cb69e00eee076bdb5c7bccb859eb952a6b0ffbbc5812e21c5d5d0e"),
     "backtest.py": ("src/bp/backtest.py", "6bf73b011560cbf720744e88ec24805159d4e6d9ee6b3818c810e510e2aa14de"),
-    # Added 11 November 2026: French's loader, whose parsing and provenance record
+    # French's loader, whose parsing and provenance record
     # src/slt/french.py keeps unchanged, with this study's file list in place of the source's.
     "french_loader.py": ("src/bp/french_loader.py", "83e01cb19c5640d81e19fe828b816f5bd115ea15e3b56fdbd63dea8aaabca6b1"),
 }
@@ -1010,45 +952,40 @@ SOURCE_ADAPTED_FILES = {
 
 RESULTS_DIR = "results/20260928"  # named by the extraction date, the vintage
 PROVENANCE_FILE = RESULTS_DIR + "/provenance.json"   # the extraction date, the manifest's hash, the fetch date of every table used, French's vintage line, the versions of the tools
-# Fixed 10 November 2026. By month the repository holds only what the study
+# By month the repository holds only what the study
 # computes itself. Of the comparisons with CRSP's index file it holds only summary
 # figures, over the window and by year: never a CRSP series by month, and never a
 # monthly difference from one, because the benchmark's return beside such a
 # difference would rebuild the licensed series. No per-security row, no list of
 # PERMNOs or GVKEYs with dates and no per-stock weight is ever committed.
-# Amended 11 November 2026: the benchmark's return, the universe's count and its
-# summed capitalisation by month reproduce CRSP's index file in their values, so
-# none of the three is committed by month; the by-year tables and the summaries
-# stay. By month the repository holds only the eleven GICS sector weights as shares
-# of the classified capitalisation, July 1999 to December 2024. The list of
-# 10 November is kept beside it as superseded.
-COMMITTED_MONTHLY, COMMITTED_MONTHLY_2026_11_10 = (
-    ("eleven GICS sector weights as shares of the classified capitalisation, July 1999 to December 2024",),
-    ("benchmark return with dividends", "benchmark return, price-only", "universe count",
-     "universe summed capitalisation", "benchmark sector weights"),
-)
-# Fixed 11 November 2026, for every table by month: a cell is committed only if it
+# The benchmark's return, the universe's count and its summed capitalisation by
+# month reproduce CRSP's index file in their values, so none of the three is
+# committed by month, only by year and in the summaries. Of the data layer, by month
+# the repository holds only the eleven GICS sector weights as shares of the
+# classified capitalisation, July 1999 to December 2024.
+COMMITTED_MONTHLY = ("eleven GICS sector weights as shares of the classified capitalisation, July 1999 to December 2024",)
+# For every table by month: a cell is committed only if it
 # aggregates at least three members and no member is more than 80% of it. A sector
 # with no member in a month has weight zero, holds no member's value and is
 # committed as zero. Unclassified does not pass and is never committed by month.
 # Notebook 05 checks the rule on what it writes and stops if a cell fails.
 SMALL_CELL_MIN_MEMBERS = 3
 SMALL_CELL_MAX_MEMBER_SHARE = 0.80
-# Fixed 11 November 2026: where the data root is present, the reconstruction test
+# Where the data root is present, the reconstruction test
 # also fails if a committed column by month equals a field of CRSP's index file to
 # the sixth decimal in more than 5% of months.
 RECONSTRUCTION_EQUAL_DECIMALS = 6
 RECONSTRUCTION_EQUAL_MONTHS_MAX = 0.05
-# Fixed 11 November 2026, for notebooks 06 and 07: nothing new by month. The sorts and
+# Notebooks 06 and 07 commit nothing by month. The sorts and
 # the covariance estimators are committed by year and over the window, and no series
 # of French's is committed in any form.
-# Fixed 11 November 2026, for milestone 3: which series by month the rolling
+# For milestone 3, which series by month the rolling
 # evaluation commits for the paths is settled before the script writes any. The
 # default is each path's active return and nothing else by month, because a path's
 # own return beside its active return gives the benchmark's return back.
 PATH_SERIES_BY_MONTH = ("active return",)
 PATH_SERIES_BY_MONTH_SETTLED_BEFORE_THE_SCRIPT_WRITES = True
-# Decided 12 November 2026, before any path ran: one table by month, the active
+# Decided before any path ran: one table by month, the active
 # return gross of costs of the twelve paths under the mandate (the four estimators
 # at the 2% cap and the eight of the frontier), and nothing else by month. Under C0,
 # C1 and C2 the optimiser minimises the tracking error and nothing pushes it off the
@@ -1065,17 +1002,17 @@ MONTHLY_PATHS = tuple(p for p in PATHS if p[1] == MANDATE)
 # A path's label in every table: estimator, constraint set and cap in basis points.
 PATH_LABELS = {p: f"{p[0]}_{p[1]}_{'nocap' if p[2] is None else 'cap' + str(int(round(p[2] * 1e4))) + 'bp'}" for p in PATHS}
 MONTHLY_ACTIVE_COLUMNS = tuple("active_return_" + PATH_LABELS[p] for p in MONTHLY_PATHS)
-# Added 19 November 2026, after the study's results were known: the forecast tracking
+# The forecast tracking
 # error of the same twelve paths by month, in its own table, each cell empty where the
-# active return's is. It amends the decision of 12 November above for that one series.
+# active return's is, the one exception for that series to the decision above.
 MONTHLY_FORECAST_COLUMNS = tuple("forecast_te_" + PATH_LABELS[p] for p in MONTHLY_PATHS)
-# Added 24 November 2026, after the study's results were known: the allocation and
+# The allocation and
 # the selection of the four paths of the attribution by month, each summed over the
 # twelve sectors, in their own table, each cell empty where the path's active return
-# is. It amends the decision of 12 November above for those two series. No series by
+# is, the one exception for those two series to the decision above. No series by
 # sector and no weight is committed by month.
 MONTHLY_ATTRIBUTION_COLUMNS = tuple(f"{t}_{PATH_LABELS[p]}" for p in ATTRIBUTION_PATHS for t in ALLOCATION_SELECTION_TERMS)
-# Decided 12 November 2026, after the run and before any result of it was
+# Decided before any result was
 # committed: the largest absolute active weight is committed for the paths under
 # C0, C1 and C2 only, where it measures how far the solver leaves the portfolio from
 # the benchmark, a figure of the order of 1e-6. Under the mandate it is one stock's

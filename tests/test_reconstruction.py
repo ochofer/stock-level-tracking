@@ -30,14 +30,14 @@ CRSP_INDEX_FIELDS = {"vwretd", "vwretx", "ewretd", "ewretx", "sprtrn", "spindx",
 # A table by month may hold only what the study computes itself, under these column names, and the
 # benchmark's weight in each of the twelve sectors (constants.COMMITTED_MONTHLY).
 MONTH_COLUMN = "month"
-# Amended 11 November 2026: the eleven GICS sector weights alone (constants.COMMITTED_MONTHLY).
-# Amended 12 November 2026: and the active returns of the twelve paths under the mandate
+# The eleven GICS sector weights alone (constants.COMMITTED_MONTHLY).
+# And the active returns of the twelve paths under the mandate
 # (constants.MONTHLY_ACTIVE_COLUMNS), each cell under the rule for a signed sum.
-# Amended 17 November 2026: and the months in which the turnover cap gave way, with the path, the cap and the
+# And the months in which the turnover cap gave way, with the path, the cap and the
 # month's chosen turnover (constants.CAP_RELAXED_COLUMNS), each row under the cell rule.
-# Amended 19 November 2026: and the forecast tracking error of the same twelve paths
+# And the forecast tracking error of the same twelve paths
 # (constants.MONTHLY_FORECAST_COLUMNS), each cell empty where the active return's is.
-# Amended 24 November 2026: and the allocation and the selection of the four paths of the attribution, each
+# And the allocation and the selection of the four paths of the attribution, each
 # summed over the twelve sectors (constants.MONTHLY_ATTRIBUTION_COLUMNS), each cell empty where the active return's is.
 MONTHLY_ALLOWED = ({MONTH_COLUMN} | {"weight_" + code for code in C.GICS_SECTORS}
                    | {c.lower() for c in C.MONTHLY_ACTIVE_COLUMNS} | set(C.CAP_RELAXED_COLUMNS)

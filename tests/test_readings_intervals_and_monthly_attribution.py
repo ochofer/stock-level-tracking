@@ -1,4 +1,4 @@
-"""The two additions of 24 November 2026, set after the study's results were known, each on made-up data and, once
+"""Two readings, each on made-up data and, once
 committed, against the repository's own tables: the studentised interval on the bias statistic of notebook 09, and
 the monthly allocation and selection of notebook 11 with the interval on the difference of their mean absolute
 values."""

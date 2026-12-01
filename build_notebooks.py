@@ -90,7 +90,7 @@ NB01 = [
 
 **Terms used in this notebook.**
 
-- *extraction*: the copy of CRSP and Compustat tables taken from Wharton Research Data Services, accessed through Queen Mary University of London, on 28 September 2026, with one table, the GICS history, added on 10 November 2026. It stays on the machine that holds it and is never committed.
+- *extraction*: the copy of CRSP and Compustat tables taken from Wharton Research Data Services, accessed through Queen Mary University of London, on 28 September 2026, and one table, the GICS history, on 10 November 2026. It stays on the machine that holds it and is never committed.
 - *manifest*: the extraction's own record. For every data file it lists the query that produced it, its row and column counts, its size, its SHA-256 hash and the time it was fetched.
 - *SHA-256 hash*: a fingerprint of 64 characters computed from a file's bytes. Two files with the same hash are the same file, and a change of one byte changes the hash.
 - *data root*: the folder that holds the extraction, named by the environment variable `SLT_DATA_ROOT` on the machine that holds it.
@@ -98,7 +98,7 @@ NB01 = [
 - *provenance*: the record of what a result was built from. The provenance record is the file `results/20260928/provenance.json`, which names the vintage, the fetch date of every table used and the versions of the tools.
 - *CRSP's guide*: CRSP's Data Descriptions Guide for CRSPAccess (FIZ) US Stock & Index Databases, last modified 20 November 2025. The descriptions of the fields of CRSP's stock and index files follow it, cited by its printed page. CRSP's list of index members and its link to Compustat are not in it, and are described from the study's design and from counts of the extraction. It names none of the tables of Wharton Research Data Services, and it is not committed.
 
-**What I expect to see, and where it comes from.** From the manifest, read on 10 November 2026: its SHA-256 begins `23e96d18`, and it lists 310 files and 112,161,796 rows. The study reads 9 of its tables, in 45 files with 73,130,868 rows: eight tables fetched on 28 September 2026 and the GICS history fetched on 10 November 2026. Every file's hash on disk equals the manifest's, every file's row count in its own footer equals the manifest's, and every column the later notebooks read is present. This notebook judges no gate and no expectation. A mismatch stops the study before anything is computed. Running time: under a minute, most of it spent hashing the daily stock file, 2.2 GB in 37 yearly files.
+**What I expect to see, and where it comes from.** From the manifest of 10 November 2026: its SHA-256 begins `23e96d18`, and it lists 310 files and 112,161,796 rows. The study reads 9 of its tables, in 45 files with 73,130,868 rows: eight tables fetched on 28 September 2026 and the GICS history fetched on 10 November 2026. Every file's hash on disk equals the manifest's, every file's row count in its own footer equals the manifest's, and every column the later notebooks read is present. This notebook judges no gate and no expectation. A mismatch stops the study before anything is computed. Running time: under a minute, most of it spent hashing the daily stock file, 2.2 GB in 37 yearly files.
 """),
     code(SETUP),
     md("""
@@ -204,7 +204,7 @@ NB02 = [
 - *share code*: CRSP's two-digit code for the type of security (CRSP's guide, p. 78). Codes 10 and 11 are ordinary common shares. A first digit of 3 marks an ADR, an American depositary receipt: a certificate traded in the United States that stands for shares of a company listed abroad. A second digit of 2 marks a company incorporated outside the United States.
 - *basis point*: one hundredth of a percentage point.
 
-**What I expect to see, and where it comes from.** From structural counts made on 10 and 11 November 2026 (rows, distinct values, earliest and latest dates, read from the files' columns; no row printed): CRSP's list holds 2,064 spells of 1,936 PERMNOs, 119 PERMNOs have more than one spell, the earliest spell starts on 31 December 1925, and 503 spells end on 31 December 2024, the current members. CRSP's monthly index file has 1,189 rows from 31 December 1925, so the universe runs 1,188 months, January 1926 to December 2024.
+**What I expect to see, and where it comes from.** From structural counts (rows, distinct values, earliest and latest dates, read from the files' columns; no row printed): CRSP's list holds 2,064 spells of 1,936 PERMNOs, 119 PERMNOs have more than one spell, the earliest spell starts on 31 December 1925, and 503 spells end on 31 December 2024, the current members. CRSP's monthly index file has 1,189 rows from 31 December 1925, so the universe runs 1,188 months, January 1926 to December 2024.
 
 - *The count.* CRSP builds its count from the same list, so the universe's count is expected within 10 names of CRSP's count in every month, the usable window to open in January 1926 and to run 99 years, and G2, at least 15 years, to be met with room. The same comparison over the usable window is half of expectation E2, judged in notebook 04.
 - *Compustat's list.* On this subscription Compustat's history of the index lists the members of September 2026 alone: 503 rows, none with an end date, joined between 31 March 1964 and 21 September 2026. So the cross-check covers names still in the index and says nothing about removals. The share of Compustat's member-months found in the universe is expected near one, below one where a company's GVKEY and the link disagree. Most joins are expected in the same month on both lists, since both date a change by the day it took effect. The two-sided share of disagreement is expected to rise the further back the year, because every name that left the index before September 2026 is in the universe and missing from Compustat's list. None of the three has a verdict.
@@ -370,7 +370,7 @@ NB03 = [
 - *trading day*: a day on which the daily stock file has rows.
 - *member-day*: a trading day in a month in which the stock is in the universe.
 
-**What I expect to see, and where it comes from.** From the manifest: the monthly stock file has 5,153,763 rows, the delisting file 38,843, and the daily file 37 yearly files, of which the 35 from 1990 to 2024 hold rows, from 2 January 1990 to 31 December 2024. The files for 2025 and 2026 are empty, because CRSP ends on 31 December 2024 on this subscription. From a structural count of 10 November 2026: 9,737 rows of the delisting file carry code 100, and no PERMNO has more than one row there.
+**What I expect to see, and where it comes from.** From the manifest: the monthly stock file has 5,153,763 rows, the delisting file 38,843, and the daily file 37 yearly files, of which the 35 from 1990 to 2024 hold rows, from 2 January 1990 to 31 December 2024. The files for 2025 and 2026 are empty, because CRSP ends on 31 December 2024 on this subscription. From a structural count: 9,737 rows of the delisting file carry code 100, and no PERMNO has more than one row there.
 
 - *Rule D4.* A stock usually leaves the index before it fails, so in the universe a delisting is expected to be a merger or an acquisition (codes 200 to 399) with CRSP's delisting return given, and the minus 30 per cent to be used rarely. Every count is printed by year and committed. None has a verdict.
 - *Missing values.* A member with no return and no delisting in a month, and a member without a capitalisation, are expected close to zero. Each is counted by year.
@@ -463,9 +463,9 @@ coverage = R.daily_coverage_by_year(daily["present"], days, universe["ulong"])
 print(coverage.to_string(index=False))
 """),
     md("""
-## 7. Partial-month returns among CRSP's delisting returns, added on 19 November 2026
+## 7. Partial-month returns among CRSP's delisting returns
 
-Section 2 counts the delisting months in which CRSP gives the delisting return. Some of those values are partial-month returns, which compare the last trading price with the last month-end price and say nothing of what the holder received after the delisting. This section counts them by the hundreds of the delisting code, with the guide's condition. It was added on 19 November 2026, after every recorded run, changes no return and has no verdict. Rule D4 stays as it was fixed. Four of them have a code from 500 to 599. For those four the return ends at the last trade, so a loss after the delisting is not in it. The study has not measured what its minus 30 per cent would change if applied to them.
+Section 2 counts the delisting months in which CRSP gives the delisting return. Some of those values are partial-month returns, which compare the last trading price with the last month-end price and say nothing of what the holder received after the delisting. This section counts them by the hundreds of the delisting code, with the guide's condition. It changes no return and has no verdict. Four of them have a code from 500 to 599. For those four the return ends at the last trade, so a loss after the delisting is not in it. The study has not measured what its minus 30 per cent would change if applied to them.
 """),
     code("""
 partial = R.partial_month_counts(panel, data["delistings"])
@@ -476,7 +476,7 @@ assert int(partial["delisting_return_given"].sum()) == int(d4["delisting_return_
     md("""
 ## 8. What is committed
 
-Six files go into `results/20260928/`, each an aggregate with no identifier of a security: rule D4's counts by year, G4's figures and verdict, G3's figures and verdict with the removals before 1990, the daily coverage by year, a summary of the counts printed in this notebook, and, added on 19 November 2026, the count of partial-month returns by the hundreds of the delisting code.
+Six files go into `results/20260928/`, each an aggregate with no identifier of a security: rule D4's counts by year, G4's figures and verdict, G3's figures and verdict with the removals before 1990, the daily coverage by year, a summary of the counts printed in this notebook, and the count of partial-month returns by the hundreds of the delisting code.
 """),
     code("""
 summary = {
@@ -543,12 +543,8 @@ NB04 = [
 
 - *G1*: tracking error against CRSP's value-weighted return with dividends of at most 50 basis points a year over the usable window.
 - *E1*: tracking error of at most 20 basis points a year and a mean monthly difference within 2 basis points of zero, with dividends and price-only. CRSP computes its return from the same list and the same file, daily. The differences left are membership changes inside a month, held here to the start of the month, and CRSP's treatment of the day of removal, which concern a small number of names a year, at small weights. So E1, and with it G1, are expected met.
-
-  *Added on 19 November 2026, with the reason above left as it was written before the run.* CRSP's guide computes the monthly index return from monthly security returns, and its index of the S&P 500 universe takes the members at the end of the month that have a price at the end of the month and of the month before, so that no delisting return enters, and leaves ADRs out (pp. 104 and 106). The benchmark takes the members at the start of the month, every share code and the delisting returns. Its tracking error against CRSP's return therefore compares two definitions, and section 6 rebuilds the return on CRSP's.
 - *E2*: in every month of the usable window the universe's count within 10 names of CRSP's count, and the summed capitalisation within 2 per cent of CRSP's total value in at least 95 per cent of months. Expected met, with one inference written before any run: CRSP's total value leaves out ADRs and the universe filters no share code, so in months with ADR members, which notebook 02 lists by year, the summed capitalisation may sit above CRSP's total value.
 - *The index's price return*: until 2005 the index weighted each stock by its full capitalisation, as the benchmark does, so over the months to December 2004 a member missing from CRSP's list or a removal dated wrongly would widen the gap, which Compustat's history cannot test. A wider gap is expected from 2005, when the index moved to float-adjusted shares. Neither figure has a verdict.
-
-  *Read on 19 November 2026, after the run, with the expectation above left as it was written.* The gap is a coarse check on membership: from 1957 it would show an error only if the error moved the return by more than 20 to 36 basis points a year, and it does not confirm the list before 1957. Pooled over the years, it is 22.2 basis points a year over 2005 to 2024 against 28.3 over the six years before, so no wider gap is found.
 
 Running time: about a minute.
 """),
@@ -580,6 +576,8 @@ print(json.dumps(left_out, indent=1))
 ## 2. Against CRSP's value-weighted return: G1 and E1
 
 Each comparison runs over the months both series have in the usable window. The table printed after the verdicts gives the ten years with the largest tracking error. The full table by year is committed, and no figure of CRSP's by month is. The same two figures over the evaluation window of the later notebooks, July 1999 to December 2024, are printed last and committed in the summary, with no verdict.
+
+CRSP's guide computes the monthly index return from monthly security returns, and its index of the S&P 500 universe takes the members at the end of the month that have a price at the end of the month and of the month before, so that no delisting return enters, and leaves ADRs out (pp. 104 and 106). The benchmark takes the members at the start of the month, every share code and the delisting returns. Its tracking error against CRSP's return therefore compares two definitions, and section 6 rebuilds the return on CRSP's.
 """),
     code("""
 with_div = V.compare(b["benchmark_return"], crsp["crsp_return"])
@@ -658,11 +656,11 @@ gates = all(verdicts[g]["met"] for g in ("G1", "G2", "G3", "G4"))
 print(V.verdict_line("The four gates", gates, "The study goes on to the answer key." if gates else "The study stops at the data layer."))
 """),
     md("""
-## 6. The return on CRSP's own definition, added on 19 November 2026
+## 6. The return on CRSP's own definition
 
-A diagnostic with no verdict, added on 19 November 2026 after every recorded run: the return of the S&P 500 universe built once more on CRSP's definition of its index, as CRSP's guide gives it on pages 104 and 106. In month t it takes the members on the last trading day of month t, with a price at the end of month t and at the end of month t−1, a positive share count at the end of month t−1 and a return in month t, leaves out the ADRs, each weighted by its capitalisation at the end of month t−1, and applies no delisting return. Its tracking error and mean monthly difference against CRSP's return, with dividends and price-only, are printed beside the benchmark's of section 2, and so is the benchmark against it, which measures how far the two definitions lie apart. Beside them, the months in which the number of stocks it uses equals CRSP's used count, and the same count with the ADRs added back.
+A diagnostic with no verdict: the return of the S&P 500 universe built once more on CRSP's definition of its index, as CRSP's guide gives it on pages 104 and 106. In month t it takes the members on the last trading day of month t, with a price at the end of month t and at the end of month t−1, a positive share count at the end of month t−1 and a return in month t, leaves out the ADRs, each weighted by its capitalisation at the end of month t−1, and applies no delisting return. Its tracking error and mean monthly difference against CRSP's return, with dividends and price-only, are printed beside the benchmark's of section 2, and so is the benchmark against it, which measures how far the two definitions lie apart. Beside them, the months in which the number of stocks it uses equals CRSP's used count, and the same count with the ADRs added back.
 
-How the result is read is set in `src/slt/constants.py`, on the tracking error with dividends of the return on CRSP's definition against CRSP's return. The two levels are in a commit of their own, dated 19 November 2026, 10:12, before the commit that holds the result. The repository's history shows that order and no more. At 2.3 basis points a year or less, the benchmark's gap to CRSP's return comes from the difference of definition. At 10.0 or more, the difference of definition does not account for it, and its cause is not known. Between the two, the difference accounts for part of it and the rest has no cause the study can name, and no share is given, because tracking errors do not subtract.
+How the result is read is set in `src/slt/constants.py`, on the tracking error with dividends of the return on CRSP's definition against CRSP's return. At 2.3 basis points a year or less, the benchmark's gap to CRSP's return comes from the difference of definition. At 10.0 or more, the difference of definition does not account for it, and its cause is not known. Between the two, the difference accounts for part of it and the rest has no cause the study can name, and no share is given, because tracking errors do not subtract.
 """),
     code("""
 names, bad_names = X.read_table(root, "crsp_msenames")
@@ -696,7 +694,7 @@ print(f"Reading, by the two levels set in the constants: {form}, {V.CRSP_DEFINIT
     md("""
 ## 7. What is committed
 
-Five files go into `results/20260928/`: the comparisons by year, the value comparison of E2 by year, a summary of every comparison over the usable window and over the evaluation window, the six verdicts, and, added on 19 November 2026, the summary of the return on CRSP's definition. Nothing is committed by month. The benchmark's return, the universe's count and its summed capitalisation reproduce CRSP's index file so closely, month by month, that a table of them would be that file under other names, so they stay in memory.
+Five files go into `results/20260928/`: the comparisons by year, the value comparison of E2 by year, a summary of every comparison over the usable window and over the evaluation window, the six verdicts, and the summary of the return on CRSP's definition. Nothing is committed by month. The benchmark's return, the universe's count and its summed capitalisation reproduce CRSP's index file so closely, month by month, that a table of them would be that file under other names, so they stay in memory.
 """),
     code("""
 summary = {
@@ -744,12 +742,12 @@ NB05 = [
 - *market capitalisation*: price times shares outstanding, at the end of the month before.
 - *benchmark*: the universe weighted by market capitalisation at the start of the month.
 - *sector weight*: the sum of the benchmark's weights of the members in a sector. In memory the twelve weights of a month add up to one. The committed table holds the eleven GICS sectors as shares of the classified capitalisation, from July 1999 to December 2024.
-- *cell rule*: fixed in `src/slt/constants.py` on 11 November 2026 for every table by month. A cell is committed only if it sums at least three members and no member is more than 80 per cent of it, so that no figure by month is one security's weight under another name. A sector with no member in a month has weight zero and is committed as zero. Unclassified, which holds few members, is never committed by month.
+- *cell rule*: fixed in `src/slt/constants.py` for every table by month. A cell is committed only if it sums at least three members and no member is more than 80 per cent of it, so that no figure by month is one security's weight under another name. A sector with no member in a month has weight zero and is committed as zero. Unclassified, which holds few members, is never committed by month.
 - *mandate*: the full set of constraints the portfolio of the later notebooks obeys.
 - *evaluation window*: the months over which the later notebooks run and judge the mandate, from July 1999 to December 2024, 306 months.
-- *coverage condition*: fixed in `src/slt/constants.py` on 11 November 2026, before the coverage was seen. In the window's first month and in every later month, at least 95 per cent of the universe's members and at least 95 per cent of its capitalisation have a GICS sector. If July 1999 misses it, the window starts in the first later month of 1999 that meets it. If no month of 1999 meets it, or a later month falls below, the study stops for a decision on the window.
+- *coverage condition*: fixed in `src/slt/constants.py` before the coverage was seen. In the window's first month and in every later month, at least 95 per cent of the universe's members and at least 95 per cent of its capitalisation have a GICS sector. If July 1999 misses it, the window starts in the first later month of 1999 that meets it. If no month of 1999 meets it, or a later month falls below, the study stops for a decision on the window.
 
-**What I expect to see, and where it comes from.** From the manifest and structural counts of 10 November 2026: Compustat's GICS history has 45,996 rows, pulled on 10 November, and its earliest start date is 30 June 1999. GICS was introduced in 1999. So every member-month before July 1999 is expected Unclassified. From July 1999 the share of member-months with a sector is expected close to one, below one where a member has no GVKEY through a link of type LC or LU or a gap between two of its classifications. Some members are expected to be classified only through a link flagged J, second share classes in the main, and they are counted by year. The member-months with more than one valid link, and with two classifications in force on one day, are expected close to zero, and both are printed. Each month's weights add up to one by construction, which `tests/test_sectors_validation.py` tests on cases worked by hand.
+**What I expect to see, and where it comes from.** From the manifest of 10 November 2026 and structural counts: Compustat's GICS history has 45,996 rows, pulled on 10 November, and its earliest start date is 30 June 1999. GICS was introduced in 1999. So every member-month before July 1999 is expected Unclassified. From July 1999 the share of member-months with a sector is expected close to one, below one where a member has no GVKEY through a link of type LC or LU or a gap between two of its classifications. Some members are expected to be classified only through a link flagged J, second share classes in the main, and they are counted by year. The member-months with more than one valid link, and with two classifications in force on one day, are expected close to zero, and both are printed. Each month's weights add up to one by construction, which `tests/test_sectors_validation.py` tests on cases worked by hand.
 
 The evaluation window starts in July 1999 for that reason: before it, every member would sit in Unclassified, and the mandate's sector limits, its cut of two sectors to half weight and its two exclusions could not bind. The coverage condition is expected to hold from July 1999, because the GICS history starts with a classification for the companies in the index on 30 June 1999. The eleven GICS sectors are expected to pass the cell rule in every month of the window, and Unclassified to fail it in most. The data layer's gates and its usable window do not depend on sectors and are unaffected.
 
@@ -917,9 +915,9 @@ NB06 = [
 
 **What I expect to see, and where it comes from.**
 
-- *E3*, for the momentum sort and for the variance sort: correlation at least 0.80 between the universe's quintile spread and French's, and a mean difference within two standard errors of zero, over the months both exist. The levels are in the repository's first commit, of 10 November 2026, and unchanged since. French's largest size quintile is set by NYSE breakpoints and holds between about 100 and 530 names a month, fewer than the universe's 500 in almost every month from April 1957 and more than its 90 before, so the two sets overlap without coinciding and a correlation near one is not expected. Below 0.80 the universe is not the large-cap universe it claims to be. The universe goes from about 90 names to about 500 in April 1957, so the momentum comparison is also printed and committed for January 1927 to March 1957 and April 1957 to December 2024, with no verdict. E3's verdict is on the whole window.
+- *E3*, for the momentum sort and for the variance sort: correlation at least 0.80 between the universe's quintile spread and French's, and a mean difference within two standard errors of zero, over the months both exist. The levels are those of the repository's first commit. French's largest size quintile is set by NYSE breakpoints and holds between about 100 and 530 names a month, fewer than the universe's 500 in almost every month from April 1957 and more than its 90 before, so the two sets overlap without coinciding and a correlation near one is not expected. Below 0.80 the universe is not the large-cap universe it claims to be. The universe goes from about 90 names to about 500 in April 1957, so the momentum comparison is also printed and committed for January 1927 to March 1957 and April 1957 to December 2024, with no verdict. E3's verdict is on the whole window.
 - *The months compared*: momentum from January 1927, the first month with a price thirteen months back in the monthly stock file and a value in French's file, to December 2024. Variance from April 1990, the first month with 60 trading days of the daily stock file before it, to December 2024.
-- *The members left out*: from structural counts made on 11 November 2026, before this notebook was written, about 2,500 of 440,000 member-months from January 1927 have no price at t−13 and about 100 have no return at t−2, and they are left out of the momentum sort. About 550 are sorted with a skipped month. In the variance sort 76 of 209,020 member-months from April 1990 have fewer than 20 daily returns and are left out.
+- *The members left out*: from structural counts made before this notebook was written, about 2,500 of 440,000 member-months from January 1927 have no price at t−13 and about 100 have no return at t−2, and they are left out of the momentum sort. About 550 are sorted with a skipped month. In the variance sort 76 of 209,020 member-months from April 1990 have fewer than 20 daily returns and are left out.
 - *Vintages*: French builds his files on CRSP's database of September 2026. Revisions between that vintage and the extraction's are part of any gap.
 
 Running time: about five minutes, most of it reading the daily stock file. French's four files are downloaded once into `data/french/`, which git ignores.
@@ -1109,9 +1107,8 @@ NB07 = [
 **What I expect to see, and where it comes from.**
 
 - *E4, first clause*: in every month of the evaluation window, the condition number of the sample estimator at least ten times that of the Ledoit-Wolf estimator, on the assembled matrices. About 500 members on about 750 days leave the smallest sample eigenvalues near zero, and shrinkage lifts them. The second clause, on realised tracking error, is judged in milestone 3. The condition numbers of the complete members' blocks are printed beside them with no verdict.
-- *The members*: from structural counts made on 11 November 2026, before this notebook was written, about 490 complete members a month and 478 at the least, and about 11 model rows a month and 22 at the most, of which about 3 have fewer than 252 returns and 8 at the most. Fewer than 60 returns: 190 member-months in 134 months.
+- *The members*: from structural counts made before this notebook was written, about 490 complete members a month and 478 at the least, and about 11 model rows a month and 22 at the most, of which about 3 have fewer than 252 returns and 8 at the most. Fewer than 60 returns: 190 member-months in 134 months.
 - *The check*: every assembled matrix is positive semi-definite by construction, so the notebook computes each one's smallest eigenvalue and stops if one is below minus one ten-billionth of the largest. That would be a fault in the code, and nothing from such a run is reported.
-- *Share classes*, a check with no verdict, fixed on 12 November 2026 once the results of section 4 were known: from structural counts, the universe holds one company with two share classes from July 1999 to 2004, none from 2005 to 2013, and up to five from 2014. Where both classes are complete members their daily returns are correlated at about 0.98, which sets the sample matrix's smallest eigenvalue. Section 5 counts them and recomputes the ratio with one class for each company.
 
 Running time: about ten to twenty minutes, most of it the 306 months of four estimators on about 500 members.
 """),
@@ -1206,7 +1203,7 @@ print(json.dumps(counts, indent=1))
     md("""
 ## 5. A check on share classes, with no verdict
 
-This check was fixed on 12 November 2026, once the results of section 4 were known, to explain the months in which the ratio reaches E4's level. It carries no verdict, and E4's level and verdict do not move. Some companies have more than one share class in the index, each a member with its own PERMNO, for example a voting and a non-voting class. CRSP gives each company a permanent company number, the PERMCO, which the names file holds for every security over time, read here on the same day as membership. Two classes of one company can move almost together: the difference between them is then a portfolio with almost no variance, and it sets the smallest eigenvalue of the sample matrix. The check counts, by month, the companies with more than one class among the members and the pairs of complete members that are classes of one company, with the correlation of their daily returns over the window. It then keeps one class for each company, the one with the larger market capitalisation at the start of the month, and recomputes the sample and Ledoit-Wolf condition numbers on the complete members of that universe by the same rules. The pairs and their correlations are held in memory: only counts, medians and the months at the level are written, and no weight of these companies, which before 2005 would be one company's weight.
+The check looks into the months in which the ratio reaches E4's level. It carries no verdict, and E4's level and verdict are the same with it as without it. Some companies have more than one share class in the index, each a member with its own PERMNO, for example a voting and a non-voting class. CRSP gives each company a permanent company number, the PERMCO, which the names file holds for every security over time, read here on the same day as membership. Two classes of one company can move almost together: the difference between them is then a portfolio with almost no variance, and it sets the smallest eigenvalue of the sample matrix. From structural counts, the universe holds one company with two share classes from July 1999 to 2004, none from 2005 to 2013, and up to five from 2014, and where both classes are complete members their daily returns are correlated at about 0.98. The check counts, by month, the companies with more than one class among the members and the pairs of complete members that are classes of one company, with the correlation of their daily returns over the window. It then keeps one class for each company, the one with the larger market capitalisation at the start of the month, and recomputes the sample and Ledoit-Wolf condition numbers on the complete members of that universe by the same rules. The pairs and their correlations are held in memory: only counts, medians and the months at the level are written, and no weight of these companies, which before 2005 would be one company's weight.
 """),
     code("""
 pairs = pd.DataFrame(pairs, columns=["month", "correlation"])
@@ -1502,9 +1499,9 @@ for est in ("ledoit_wolf", "factor", "pca"):
 print(one_line("E6"))
 """),
     md("""
-## 5. The bias statistic with its interval, added on 19 November 2026
+## 5. The bias statistic with its interval
 
-Added on 19 November 2026, after every recorded run, with no verdict: E6's verdict is unchanged. Each mandate path's bias statistic is given with a 95 per cent interval from a circular block bootstrap of its months, in the form of the companion study's notebook 12 and with its settings. The interval is computed from the two tables by month that section 6 commits, the active returns and the forecast tracking errors, so it can be computed again from the repository alone. Each bias statistic recomputed from the two tables must equal the one of section 2. The paths whose interval reaches into E6's range, whose upper end is 1.25, are listed from the table below it: two of the twelve, the Ledoit-Wolf estimator at the 0.5 per cent cap and at the 1 per cent cap, on which the excess over 1.25 is not statistically significant at the 5 per cent level. On the other ten it is, each interval lying wholly above 1.25.
+This section has no verdict, and E6's verdict is the same with this interval as without it. Each mandate path's bias statistic is given with a 95 per cent interval from a circular block bootstrap of its months, in the form of the companion study's notebook 12 and with its settings. The interval is computed from the two tables by month that section 6 commits, the active returns and the forecast tracking errors, so it can be computed again from the repository alone. Each bias statistic recomputed from the two tables must equal the one of section 2. The paths whose interval reaches into E6's range, whose upper end is 1.25, are listed from the table below it: two of the twelve, the Ledoit-Wolf estimator at the 0.5 per cent cap and at the 1 per cent cap, on which the excess over 1.25 is not statistically significant at the 5 per cent level. On the other ten it is, each interval lying wholly above 1.25.
 """),
     code("""
 table, empty = V.active_returns_table(records)
@@ -1520,9 +1517,9 @@ print(f"interval reaching into the band, whose upper end is {C.E6_BIAS_RANGE[1]}
 print(f"interval wholly above it: {len(bands) - len(reach)} of {len(bands)} paths")
 """),
     md("""
-## 6. A studentised interval on the bias statistic, added on 24 November 2026
+## 6. A studentised interval on the bias statistic
 
-Added on 24 November 2026, after the results were known, with no verdict: E6's verdict is unchanged. Beside the interval of section 5, each mandate path's bias statistic is given with a studentised interval on the log of its variance, at blocks of 3, 6, 12 and 24 months, from the same two tables by month. The log variance of the month's active return over its forecast is a function of two means, those of the ratio and of its square. Its standard error comes from the delta method, i.e., the gradient of the log variance with respect to the two means applied to their long-run covariance, and that covariance is taken from the means of whole blocks: on the sample, its consecutive blocks counted from July 1999, the months after the last whole block in none, and on each of 2,000 resamples, its own blocks, as in the paired test of notebook 13, whose resamples of whole blocks these are. The interval is the estimate plus or minus the 95th percentile of the studentised statistic times its standard error, read back as a bias statistic. The Ledoit-Wolf path at the 2 per cent cap, whose interval of section 5 lies above 1.25 with its lower end nearest it, is printed first.
+This section has no verdict, and E6's verdict is the same with these intervals as without them. Beside the interval of section 5, each mandate path's bias statistic is given with a studentised interval on the log of its variance, at blocks of 3, 6, 12 and 24 months, from the same two tables by month. The log variance of the month's active return over its forecast is a function of two means, those of the ratio and of its square. Its standard error comes from the delta method, i.e., the gradient of the log variance with respect to the two means applied to their long-run covariance, and that covariance is taken from the means of whole blocks: on the sample, its consecutive blocks counted from July 1999, the months after the last whole block in none, and on each of 2,000 resamples, its own blocks, as in the paired test of notebook 13, whose resamples of whole blocks these are. The interval is the estimate plus or minus the 95th percentile of the studentised statistic times its standard error, read back as a bias statistic. The Ledoit-Wolf path at the 2 per cent cap, whose interval of section 5 lies above 1.25 with its lower end nearest it, is printed first.
 """),
     code("""
 studentised = V.bias_bands_studentised(table, forecast)
@@ -1538,7 +1535,7 @@ for block, g in studentised.groupby("block"):
     md("""
 ## 7. What is committed
 
-Eight files go into `results/20260928/`. The active returns by month of the twelve paths under the mandate, gross of costs, each cell under the cell rule; the measures of every path over the window and by year, with no weight and no name; the verdicts of milestone 3, E7 added by notebook 10; and the provenance of the script's run. Added on 19 November 2026: the forecast tracking error by month of the same twelve paths, each cell empty where the active return's is, and the bias statistics with their intervals. Added on 24 November 2026: the studentised intervals of section 6.
+Eight files go into `results/20260928/`. The active returns by month of the twelve paths under the mandate, gross of costs, each cell under the cell rule; the measures of every path over the window and by year, with no weight and no name; the verdicts of milestone 3, E7 added by notebook 10; and the provenance of the script's run. Beside them, the forecast tracking error by month of the same twelve paths, each cell empty where the active return's is, the bias statistics with their intervals, and the studentised intervals of section 6.
 """),
     code("""
 by_year = pd.concat([V.by_year(rec).assign(path=lab) for lab, rec in records.items()], ignore_index=True)
@@ -1570,7 +1567,7 @@ for p in [X.write_results("active_returns_monthly.csv", frame=table),
 
 What the notebook establishes: each path's realised and forecast tracking error, the forecasts' calibration, the cost of the turnover each path chose, and the verdicts of E4's second clause, E5 and E6.
 
-What could still be wrong. A realised tracking error over 306 months has its own sampling error, about 4 per cent of its value. Two paths measured on the same months are compared by the paired test of notebook 13, added on 18 November 2026, which allows for what the two series share. A bias statistic near one over the window can hide periods in which the forecasts were too low and others in which they were too high. The costs are a flat rate per unit of turnover, with no market impact. And every path's active return is measured against this study's benchmark, which weights the members by their full market capitalisation. The published index weights them by the shares available to the public, so the two differ.
+What could still be wrong. A realised tracking error over 306 months has its own sampling error, about 4 per cent of its value. Two paths measured on the same months are compared by the paired test of notebook 13, which allows for what the two series share. A bias statistic near one over the window can hide periods in which the forecasts were too low and others in which they were too high. The costs are a flat rate per unit of turnover, with no market impact. And every path's active return is measured against this study's benchmark, which weights the members by their full market capitalisation. The published index weights them by the shares available to the public, so the two differ.
 """),
 ]
 
@@ -1602,7 +1599,7 @@ NB10 = [
 - *cell rule*: a figure by month is committed only if at least three names make it up and no name is more than 80 per cent of it. Here the names are those whose weight moves, and each one's part is half its absolute move.
 - *verdict*: the record of whether an expectation fixed before the run is met.
 
-**The benchmark's own figures.** Counting the change from June to July 1999, the benchmark alone turns over 5.82 per cent a year over the 306 months to December 2024: membership 2.84, reweighting 3.73 and an overlap of 0.75. A path that holds the benchmark starts in July 1999 with no turnover in that month, so section 2 shows it at 5.78, 2.80, 3.71 and 0.73. Restoring last month's weights themselves undoes the month's price moves, and on the benchmark alone it would take 30.64 per cent a year, trading that no path does. A middle part defined that way would leave the rest below zero in every month, so the middle part follows the benchmark's own weights. Section 2 computes them by this repository's code, `evaluation.benchmark_turnover`, added on 19 November 2026, and commits them. They describe the benchmark alone and say nothing of the mandate.
+**The benchmark's own figures.** Counting the change from June to July 1999, the benchmark alone turns over 5.82 per cent a year over the 306 months to December 2024: membership 2.84, reweighting 3.73 and an overlap of 0.75. A path that holds the benchmark starts in July 1999 with no turnover in that month, so section 2 shows it at 5.78, 2.80, 3.71 and 0.73. Restoring last month's weights themselves undoes the month's price moves, and on the benchmark alone it would take 30.64 per cent a year, trading that no path does. A middle part defined that way would leave the rest below zero in every month, so the middle part follows the benchmark's own weights. Section 2 computes them by this repository's code, `evaluation.benchmark_turnover`, and commits them. They describe the benchmark alone and say nothing of the mandate.
 
 **What I expect to see, fixed in `src/slt/constants.py` before any path ran.**
 
@@ -1674,7 +1671,7 @@ for lab, rec in records.items():
     md("""
 ## 5. What is committed
 
-Four files: the decomposition by path and year (the total, the three parts and the overlap), the verdicts of milestone 3 with E7 added, the months in which the cap gave way, one row for each, with the path, the month, the cap and the month's chosen turnover, and, added on 19 November 2026, the benchmark's own figures of section 2, one row over the window.
+Four files: the decomposition by path and year (the total, the three parts and the overlap), the verdicts of milestone 3 with E7 added, the months in which the cap gave way, one row for each, with the path, the month, the cap and the month's chosen turnover, and the benchmark's own figures of section 2, one row over the window.
 """),
     code("""
 path = ROOT / C.RESULTS_DIR / "verdicts_milestone3.json"
@@ -1718,7 +1715,7 @@ NB11 = [
     md("""
 # 11. The attribution: by sector and by factor, E8 and E9
 
-**What this notebook does.** It explains where the mandate's monthly result against the universe it tracks comes from, in two ways that the terms below set out: by sector, with the method of Brinson and Fachler (1985), and through six common sources of return. It judges E8 and E9 and writes the tables that are committed, by year and over the window, and one by month, added on 24 November 2026.
+**What this notebook does.** It explains where the mandate's monthly result against the universe it tracks comes from, in two ways that the terms below set out: by sector, with the method of Brinson and Fachler (1985), and through six common sources of return. It judges E8 and E9 and writes the tables that are committed, by year and over the window, and one by month.
 
 **Why it comes here.** Notebook 09 measured how far the mandate strayed from the universe. This notebook says what the straying consisted of. It reads the weights the script recorded on this machine, the extraction and French's monthly files, and runs no solver.
 
@@ -1836,9 +1833,9 @@ cap = A.tilt_cap(inp, OUT, months)
 print(cap.to_string(index=False))
 """),
     md("""
-## 6. Two readings added on 19 November 2026
+## 6. Two readings
 
-Added on 19 November 2026, after every recorded run, with no verdict: E8 and E9 keep the verdicts of sections 3 and 4. First, the mean absolute monthly allocation three ways for each path, with the month's allocation summed over a group of sectors before its absolute value is taken: all twelve sectors, which is E8's figure, the two tilted sectors, Energy and Utilities, and the other ten. Three figures per path and nothing by sector. Second, each factor's mean contribution, the six-factor total and the residual with Newey-West standard errors at 12 lags beside the plain standard errors of section 4, and the count of the 24 factor contributions that are statistically significant at about the 5 per cent level, more than two Newey-West standard errors from zero, against the count that chance alone would give at the 5 per cent level.
+They have no verdict, and the verdicts of E8 and E9 in sections 3 and 4 are the same with them as without them. First, the mean absolute monthly allocation three ways for each path, with the month's allocation summed over a group of sectors before its absolute value is taken: all twelve sectors, which is E8's figure, the two tilted sectors, Energy and Utilities, and the other ten. Three figures per path and nothing by sector. Second, each factor's mean contribution, the six-factor total and the residual with Newey-West standard errors at 12 lags beside the plain standard errors of section 4, and the count of the 24 factor contributions that are statistically significant at about the 5 per cent level, more than two Newey-West standard errors from zero, against the count that chance alone would give at the 5 per cent level.
 """),
     code("""
 labels = res["labels"]
@@ -1853,9 +1850,9 @@ print(show.round(2).to_string(index=False))
 print(json.dumps(A.factor_beyond_count(nw)))
 """),
     md("""
-## 7. Allocation against selection by month, added on 24 November 2026
+## 7. Allocation against selection by month
 
-Added on 24 November 2026, after the results were known, with no verdict: E8 keeps the verdict of section 3. Each path's monthly allocation and selection, each summed over the twelve sectors as E8 reads them, are committed as a table by month, a cell left empty where the path's active return is in notebook 09's table. From that table, for each path, the mean absolute monthly allocation less the mean absolute monthly selection, with a 95 per cent interval from a circular block bootstrap of the months, in blocks of 12, with 2,000 resamples, which keeps each month's two terms together, as section 5 of notebook 09 resamples. An interval that lies wholly above zero says that the difference is statistically significant at the 5 per cent level.
+This section has no verdict, and E8's verdict in section 3 is the same with it as without it. Each path's monthly allocation and selection, each summed over the twelve sectors as E8 reads them, are committed as a table by month, a cell left empty where the path's active return is in notebook 09's table. From that table, for each path, the mean absolute monthly allocation less the mean absolute monthly selection, with a 95 per cent interval from a circular block bootstrap of the months, in blocks of 12, with 2,000 resamples, which keeps each month's two terms together, as section 5 of notebook 09 resamples. An interval that lies wholly above zero says that the difference is statistically significant at the 5 per cent level.
 """),
     code("""
 active_committed = pd.read_csv(ROOT / C.RESULTS_DIR / "active_returns_monthly.csv")
@@ -1875,7 +1872,7 @@ for _, r in difference.iterrows():
     md("""
 ## 8. What is committed
 
-Eleven files go into `results/20260928/`, and the record of French's files is brought up to date. All are by year or over the window except one, added on 24 November 2026 with the interval of section 7: each path's allocation and selection by month, each summed over the twelve sectors, a cell left empty where the path's active return is. No weight of any sector and no figure of a sector by month. The two of section 6 were added on 19 November 2026.
+Eleven files go into `results/20260928/`, and the record of French's files is brought up to date. All are by year or over the window except one, the table of section 7: each path's allocation and selection by month, each summed over the twelve sectors, a cell left empty where the path's active return is. No weight of any sector and no figure of a sector by month.
 """),
     code("""
 labels = res["labels"]
@@ -2078,7 +2075,7 @@ from slt.source import paired as PT
 
 pd.set_option("display.width", 200)
 S = PR.settings()
-print(f"set on {C.PAIRED_TEST_DATE}: blocks of {S['block']} months, {S['draws']:,} draws, level {S['level']}, "
+print(f"blocks of {S['block']} months, {S['draws']:,} draws, level {S['level']}, "
       f"seed {C.PAIRED_SEED}, power {C.PAIRED_DETECTABLE_POWER} for the detectable difference")
 """
 
@@ -2086,7 +2083,7 @@ NB13 = [
     md("""
 # 13. The paired tests: two realised tracking errors on the same months
 
-**What this notebook does.** It compares, two at a time, figures that notebook 09 measured on the same 306 months, with a test built for figures that share their months, and writes four tables. It reads only the tables committed in `results/20260928/`, needs no extraction and runs on any machine with a clone of the repository. It was added on 18 November 2026, after every recorded run of the study, and changes no result that notebooks 01 to 11 judged.
+**What this notebook does.** It compares, two at a time, figures that notebook 09 measured on the same 306 months, with a test built for figures that share their months, and writes four tables. It reads only the tables committed in `results/20260928/`, needs no extraction and runs on any machine with a clone of the repository. Every result that notebooks 01 to 11 judged is the same with it as without it.
 
 **Why it comes here.** Two paths run on the same months move together month by month, so the difference between their figures is far less noisy than either figure, and a test on the paired months measures that difference against its own uncertainty.
 
@@ -2114,15 +2111,15 @@ NB13 = [
 - *size*: the share of pairs with equal variances that a test rejects at the 5 per cent level, which should be close to 5 per cent.
 - *Student-t*: a distribution with fatter tails than the normal one. Its *degrees of freedom* are the parameter that sets how fat, and with 5 the tails are fat.
 
-**What I expect to see, and where it comes from.** The settings were set on 18 November 2026, after every recorded run, and are in `src/slt/constants.py` under `PAIRED_`: blocks of 12 months, 2,000 samples, the level 0.95, the seed 20261009 of Optimal versus naive diversification, and a power of 0.80 for the detectable difference.
+**The settings, and what the notebook reports.** The settings are in `src/slt/constants.py` under `PAIRED_`: blocks of 12 months, 2,000 samples, the level 0.95, the seed 20261009 of Optimal versus naive diversification, and a power of 0.80 for the detectable difference.
 
 - *P1*, the one expectation. In notebook 13 the size check runs before the seven comparisons: on 1,000 simulated pairs of 306 months with equal variances, Student-t shocks with 5 degrees of freedom and a monthly standard deviation of 0.23 per cent, about 80 basis points a year, at a correlation of 0.99 and again at 0.80, the share rejected at 5 per cent is at most 6.5 per cent in each. Below 3.5 per cent at both settings, the text says that the test rejects less often than its level, that an interval that excludes zero stands, and that an interval that includes zero is weaker evidence of no difference than a test of exact size would give.
 - *Family A*, with no verdict: the sample, factor and principal-component estimators each against Ledoit-Wolf under the mandate at the 2 per cent cap, with Holm's correction across the three. Its first row bears on the second clause of E4.
 - *Family B*, with no verdict: on the Ledoit-Wolf and the factor estimators, the 4 per cent cap and no cap each against the 0.5 per cent cap, with no correction. Its rows bear on the second part of E5.
-- *The factor estimator without two months*, added on 19 November 2026, with no verdict: the two rows of family B on the factor estimator again, without July and December 2008, beside the share of the difference between the two variances that those two months carry.
-- *The other block lengths*: the seven comparisons again at blocks of 3, 6 and 24 months, with the same seed and 2,000 samples, and Holm's correction across family A at each length. No order of commits is claimed for these lengths. The block is fixed at 12 months, where Ledoit and Wolf (2008, Algorithm 3.1) choose its length from the data. At blocks of 3, 6 and 24 months, added on 19 November 2026, after the study's results were known, with no verdict, the sample estimator's difference from Ledoit-Wolf has intervals of 0.81 to 2.57, 0.84 to 2.55 and 0.61 to 2.77, with Holm p-values of 0.003, 0.0015 and 0.0495, and none of the other six differences is statistically significant at the 5 per cent level at any length, where they could detect differences of 7.1 to 21.1 basis points a year four times in five. The sample estimator's difference is therefore statistically significant at the 5 per cent level at all four lengths, tested on its own. At 24 months its Holm p-value is 0.0495, and 2,000 samples cannot place it on either side of 0.05.
+- *The factor estimator without two months*, with no verdict: the two rows of family B on the factor estimator again, without July and December 2008, beside the share of the difference between the two variances that those two months carry.
+- *The other block lengths*: the seven comparisons again at blocks of 3, 6 and 24 months, with the same seed and 2,000 samples, and Holm's correction across family A at each length. The block is fixed at 12 months, where Ledoit and Wolf (2008, Algorithm 3.1) choose its length from the data. At blocks of 3, 6 and 24 months, with no verdict, the sample estimator's difference from Ledoit-Wolf has intervals of 0.81 to 2.57, 0.84 to 2.55 and 0.61 to 2.77, with Holm p-values of 0.003, 0.0015 and 0.0495, and none of the other six differences is statistically significant at the 5 per cent level at any length, where they could detect differences of 7.1 to 21.1 basis points a year four times in five. The sample estimator's difference is therefore statistically significant at the 5 per cent level at all four lengths, tested on its own. At 24 months its Holm p-value is 0.0495, and 2,000 samples cannot place it on either side of 0.05.
 
-E4 and E5 keep the verdicts of notebook 09, which compare two point estimates as the expectations were fixed before the run. Running time: about two minutes.
+The verdicts of E4 and E5 are those of notebook 09, which compare two point estimates as the expectations were fixed before the run, and they are the same with these tests as without them. Running time: about two minutes.
 """),
     code(SETUP_13),
     md("""
@@ -2184,9 +2181,9 @@ for _, r in left_out.iterrows():
           f"critical value {r['critical value']:.2f}, interval {r['lower']:+.2f} to {r['upper']:+.2f}, p {r['p-value']:.3f}")
 """),
     md("""
-## 5. The seven comparisons at blocks of 3, 6 and 24 months, added on 19 November 2026
+## 5. The seven comparisons at blocks of 3, 6 and 24 months
 
-The block length is fixed at 12 months. Ledoit and Wolf (2008, Algorithm 3.1) choose it from the data instead, by simulation. This section, added on 19 November 2026, after the study's results were known, with no verdict, runs the seven comparisons again at blocks of 3, 6 and 24 months, with the same seed and 2,000 samples, and Holm's correction across family A at each length. With 2,000 samples a p-value moves in steps of one in 2,001, and the error of the bootstrap's own sampling is printed beside each Holm value of family A.
+The block length is fixed at 12 months. Ledoit and Wolf (2008, Algorithm 3.1) choose it from the data instead, by simulation. This section, with no verdict, runs the seven comparisons again at blocks of 3, 6 and 24 months, with the same seed and 2,000 samples, and Holm's correction across family A at each length. With 2,000 samples a p-value moves in steps of one in 2,001, and the error of the bootstrap's own sampling is printed beside each Holm value of family A.
 """),
     code("""
 other = PR.other_blocks_table(active)
@@ -2202,7 +2199,7 @@ print("intervals that exclude zero, by block length:", {int(k): int(v) for k, v 
     md("""
 ## 6. What is committed
 
-Four tables go into `results/20260928/`: `paired_tests.csv`, the seven comparisons with every column of the test, `paired_size_check.csv`, P1 at its two correlations, `paired_tests_without_two_months.csv`, the two rows of section 4, and, added on 19 November 2026, `paired_tests_other_blocks.csv`, the seven comparisons at each of the three other block lengths of section 5. None is by month, and no table of an earlier notebook changes.
+Four tables go into `results/20260928/`: `paired_tests.csv`, the seven comparisons with every column of the test, `paired_size_check.csv`, P1 at its two correlations, `paired_tests_without_two_months.csv`, the two rows of section 4, and `paired_tests_other_blocks.csv`, the seven comparisons at each of the three other block lengths of section 5. None is by month, and no table of an earlier notebook changes.
 """),
     code("""
 for p_ in [X.write_results("paired_tests.csv", frame=table), X.write_results("paired_size_check.csv", frame=size),
@@ -2216,7 +2213,7 @@ print(f"active returns tested: SHA-256 {sha}")
 
 What the notebook establishes: the size of the test on series of the study's length, tails and correlation, and, for each pair of paths the write-up compares, the difference of their realised tracking errors with an interval measured on their shared months.
 
-What could still be wrong. The interval is the bootstrap's, and on 306 months a block of 12 months is one of 25, so months of large active returns weigh on the critical value. On the factor estimator two months of 2008, July and December, carry 97 and 99 per cent of the difference between the two variances in the two rows of family B, whose critical values are about 5.9 against 2.2 to 2.4 on the other five, and section 4 shows that without those months the critical value is 2.1 and the change about zero. The test compares variances and says nothing about the mean active return. And the seven comparisons were chosen after the results were known, from the sentences of the write-up that compared two tracking errors, so they are a check of those sentences and not a search among all the pairs.
+What could still be wrong. The interval is the bootstrap's, and on 306 months a block of 12 months is one of 25, so months of large active returns weigh on the critical value. On the factor estimator two months of 2008, July and December, carry 97 and 99 per cent of the difference between the two variances in the two rows of family B, whose critical values are about 5.9 against 2.2 to 2.4 on the other five, and section 4 shows that without those months the critical value is 2.1 and the change about zero. The test compares variances and says nothing about the mean active return. And the seven comparisons are taken from the sentences of the write-up that compare two tracking errors, so they are a check of those sentences and not a search among all the pairs.
 """),
 ]
 

@@ -1,5 +1,4 @@
-"""The four additions to the paths and the attribution, and the three to the data layer, set on 19 November 2026
-after every recorded run, each on made-up data: the benchmark's own turnover, the forecast by month and the interval on
+"""Four readings of the paths and the attribution, and three of the data layer, each on made-up data: the benchmark's own turnover, the forecast by month and the interval on
 the bias statistic, the allocation by group of sectors, the factor contributions with Newey-West standard errors,
 the count of partial-month delisting returns, the return on CRSP's own definition of its index, and, where the
 extraction is present, no return in it below minus one."""
@@ -189,8 +188,8 @@ def test_the_reading_of_the_return_on_crsps_definition_is_fixed_by_two_levels():
     assert set(VA.CRSP_DEFINITION_FORMS) == {"first", "middle", "third"}
 
 
-def test_the_figures_the_text_quotes_from_the_tables_of_19_november():
-    """The README and the note quote these figures from the seven tables added on 19 November 2026."""
+def test_the_figures_the_text_quotes_from_the_seven_tables():
+    """The README and the note quote these figures from these seven tables."""
     bp = lambda x: round(1e4 * x, 1)   # noqa: E731
     d = json.loads((RES / "reconstruction_crsp_definition.json").read_text())
     assert (bp(d["with_dividends"]["tracking_error"]), bp(d["price_only"]["tracking_error"])) == (8.2, 8.2)

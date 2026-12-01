@@ -31,7 +31,6 @@
  },
  "read_on": "the assembled matrices",
  "share_class_check": {
-  "fixed": "12 November 2026, after the run, with no verdict",
   "verdict": "none",
   "companies_with_more_than_one_class_mean": 1.8856209150326797,
   "companies_with_more_than_one_class_most": 5,

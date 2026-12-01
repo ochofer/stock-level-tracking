@@ -149,7 +149,7 @@ def list_agreement_by_year(universe_gvkeys: pd.DataFrame, compustat: pd.DataFram
         "compustat_months_not_in_universe": g["compustat_only"].sum().astype("int64"),
     })
     out["share_of_compustat_in_universe"] = (out["compustat_months_in_universe"] / out["compustat_months"]).round(6)
-    # The definition of 9 November. On this subscription Compustat's table holds current members only, so this
+    # The two-sided share. On this subscription Compustat's table holds current members only, so this
     # share counts every name that left the index before September 2026, and the column is named for that.
     out["two_sided_share_counting_exits_compustat_omits"] = (
         (out["universe_months_not_in_compustat"] + out["compustat_months_not_in_universe"]) / out["union_months"]).round(6)

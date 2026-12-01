@@ -119,7 +119,7 @@ def factor_by_year(att: pd.DataFrame) -> pd.DataFrame:
 
 
 def factor_newey_west(att: pd.DataFrame, newey_west_se, names: tuple = C.FACTOR_ATTRIBUTION_FACTORS) -> pd.DataFrame:
-    """Added 19 November 2026: each factor's mean contribution a year, the six-factor total and the residual, each
+    """Each factor's mean contribution a year, the six-factor total and the residual, each
     with its plain standard error, as the copy's summarise() gives it, and its Newey-West standard error at
     constants.NEWEY_WEST_LAGS, both times 12, and the mean in Newey-West standard errors. One row per term."""
     rows = []
@@ -135,7 +135,7 @@ def factor_newey_west(att: pd.DataFrame, newey_west_se, names: tuple = C.FACTOR_
 
 
 def factor_beyond_count(table: pd.DataFrame, names: tuple = C.FACTOR_ATTRIBUTION_FACTORS) -> dict:
-    """Added 19 November 2026: of the factor contributions in `table` (one or more paths), how many lie beyond
+    """Of the factor contributions in `table` (one or more paths), how many lie beyond
     constants.FACTOR_BEYOND_SE Newey-West standard errors from zero, against the count constants.FACTOR_CHANCE_LEVEL
     would give on average if the tests were independent."""
     f = table[table["term"].isin(names)]

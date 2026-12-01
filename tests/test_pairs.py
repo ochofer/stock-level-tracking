@@ -17,8 +17,8 @@ from slt.source import paired as PT  # noqa: E402
 RES = ROOT / C.RESULTS_DIR
 
 
-def test_the_settings_are_the_ones_set_on_18_november():
-    assert C.PAIRED_TEST_DATE == "2026-11-18"
+def test_the_settings_are_the_paired_constants():
+    assert not hasattr(C, "PAIRED_TEST_DATE")
     assert (C.PAIRED_BLOCK_MONTHS, C.PAIRED_DRAWS, C.PAIRED_LEVEL, C.PAIRED_SEED, C.PAIRED_DETECTABLE_POWER) == (12, 2000, 0.95, 20261009, 0.80)
     assert (C.PAIRED_SIZE_PAIRS, C.PAIRED_SIZE_MONTHS, C.PAIRED_SIZE_SD, C.PAIRED_SIZE_T_DOF) == (1000, 306, 0.0023, 5)
     assert C.PAIRED_SIZE_CASES == ((0.99, 20261120), (0.80, 20261121))
@@ -86,7 +86,7 @@ def test_the_committed_size_check():
 
 
 def test_the_factor_rows_without_july_and_december_2008():
-    """Added 19 November 2026: the committed table is the rerun, and its figures are those the text quotes."""
+    """The committed table is the rerun, and its figures are those the text quotes."""
     assert C.PAIRED_LEFT_OUT_MONTHS == ("2008-07", "2008-12")
     assert [x[0] for x, _ in C.PAIRED_LEFT_OUT_ROWS] == ["factor", "factor"]
     committed = pd.read_csv(RES / "paired_tests_without_two_months.csv")
@@ -107,7 +107,7 @@ def test_the_factor_rows_without_july_and_december_2008():
 
 
 def test_the_seven_comparisons_at_the_other_block_lengths():
-    """Added 19 November 2026: the committed table is the rerun at blocks of 3, 6 and 24 months, Holm's correction is
+    """The committed table is the rerun at blocks of 3, 6 and 24 months, Holm's correction is
     applied across family A at each length, and its figures are those the text quotes."""
     assert C.PAIRED_OTHER_BLOCKS == (3, 6, 24) and C.PAIRED_BLOCK_MONTHS not in C.PAIRED_OTHER_BLOCKS
     committed = pd.read_csv(RES / "paired_tests_other_blocks.csv")

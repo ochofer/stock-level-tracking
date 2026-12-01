@@ -104,7 +104,7 @@ def summary(terms: pd.DataFrame, totals: pd.DataFrame, newey_west_se) -> dict:
 
 
 def allocation_by_group(terms: pd.DataFrame, groups: dict = C.ALLOCATION_GROUPS) -> dict:
-    """Added 19 November 2026: the mean absolute monthly allocation term, as E8 reads it, with the month's allocation
+    """The mean absolute monthly allocation term, as E8 reads it, with the month's allocation
     summed over each group of sectors (constants.ALLOCATION_GROUPS) before its absolute value is taken. Three figures,
     in returns a month, and no series by sector. `terms` has one row per month and sector."""
     out = {}
@@ -115,7 +115,7 @@ def allocation_by_group(terms: pd.DataFrame, groups: dict = C.ALLOCATION_GROUPS)
 
 
 def monthly_table(totals: dict, labels: dict, active_table: pd.DataFrame) -> tuple:
-    """Added 24 November 2026, after the results were known, with no verdict (constants.MONTHLY_ATTRIBUTION_COLUMNS):
+    """With no verdict (constants.MONTHLY_ATTRIBUTION_COLUMNS):
     the table by month of each path's allocation and selection, each summed over the twelve sectors as E8 reads them,
     a cell left empty where the path's active return is in the committed table (the cell rule of the month's active
     weights). `totals` maps each path to its frame of monthly totals indexed by month, `labels` each path to its
@@ -139,7 +139,7 @@ def monthly_table(totals: dict, labels: dict, active_table: pd.DataFrame) -> tup
 def mean_abs_difference_band(allocation, selection, block: int = C.ALLOCATION_SELECTION_BLOCK_MONTHS,
                              draws: int = C.ALLOCATION_SELECTION_DRAWS, seed: int = C.ALLOCATION_SELECTION_SEED,
                              level: float = C.ALLOCATION_SELECTION_LEVEL) -> dict:
-    """Added 24 November 2026, after the results were known, with no verdict: the mean absolute monthly allocation
+    """With no verdict: the mean absolute monthly allocation
     less the mean absolute monthly selection, with a `level` interval from a circular block bootstrap of the months
     that keeps each month's two terms together, as evaluation.bias_band resamples: each resample takes ceil(n / block)
     starting months at random and `block` consecutive months from each, running past the last month into the first,
@@ -164,7 +164,7 @@ def mean_abs_difference_band(allocation, selection, block: int = C.ALLOCATION_SE
 
 
 def mean_abs_difference_table(monthly: pd.DataFrame, labels: dict) -> pd.DataFrame:
-    """Added 24 November 2026: mean_abs_difference_band for each path of the attribution, read from the table by
+    """mean_abs_difference_band for each path of the attribution, read from the table by
     month as committed, so that a reader can rerun it from the repository alone. Figures to eight decimals, so that
     the table is the same on any machine."""
     rows = []

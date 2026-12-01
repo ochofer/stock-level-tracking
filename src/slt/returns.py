@@ -73,7 +73,7 @@ def delisting_code_families(panel: pd.DataFrame) -> pd.Series:
 
 
 def partial_month_counts(panel: pd.DataFrame, delistings: pd.DataFrame) -> pd.DataFrame:
-    """Added 19 November 2026: among the delisting months of members in which CRSP gives the delisting return, those
+    """Among the delisting months of members in which CRSP gives the delisting return, those
     in which it is a partial-month return, by the hundreds of the delisting code. In the monthly file CRSP's
     delisting return is the return from the last month-end price to the last trading price where it has no
     information after the delisting, and the guide gives the condition: the amount after delisting is not zero and

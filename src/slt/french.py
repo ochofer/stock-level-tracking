@@ -59,8 +59,8 @@ def download(key: str, folder: str | Path | None = None, force: bool = False) ->
     """Fetch one French zip by its key in constants.FRENCH_FILES, unless it is already in the cache.
 
     Returns the provenance record of the file. The record is built from the bytes on disk, so the
-    SHA-256 always describes the file actually used. Its download time is the time this run read the file
-    (noted 19 November 2026), and fetched_this_run says whether the run fetched it then or read it from the cache.
+    SHA-256 always describes the file actually used. Its download time is the time this run read the file,
+    and fetched_this_run says whether the run fetched it then or read it from the cache.
     """
     from zoneinfo import ZoneInfo
     filename = C.FRENCH_FILES[key]
@@ -229,7 +229,7 @@ def daily_factors(folder: str | Path | None = None) -> tuple:
 
 def monthly_factors(folder: str | Path | None = None) -> tuple:
     """The six factors' monthly returns from French's monthly files, in decimals, indexed by month, and the
-    monthly risk-free rate; with the provenance records of the two files. Added 17 November 2026 for E9."""
+    monthly risk-free rate; with the provenance records of the two files, for E9."""
     f5, r5 = load_block("factors5_monthly", 0, folder)
     mom, rm = load_block("momentum_monthly", 0, folder)
     mom.columns = [c.strip() for c in mom.columns]
