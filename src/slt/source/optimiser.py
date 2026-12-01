@@ -1,5 +1,5 @@
-# Copied verbatim from src/bp/optimiser.py at commit 5414f14 of github.com/ochofer/optimal-vs-naive-diversification; every line below this one is the source file unchanged.
-"""The optimiser of the extension: the portfolio that tracks the benchmark most closely under a set of constraints (notebook 11).
+# Copied verbatim from src/bp/optimiser.py at commit 5b48342 of github.com/ochofer/risk-models-for-index-tracking; every line below this one is the source file unchanged.
+"""The optimiser of this study: the portfolio that tracks the benchmark most closely under a set of constraints (notebook 04).
 
 For a month with benchmark weights b and a monthly covariance matrix Sigma, the
 optimiser finds the weights w that minimise the forecast tracking error, the
@@ -12,7 +12,7 @@ TILT_MAX_SHARE_OF_BENCHMARK of their benchmark weight (tilt); named industries
 at zero (exclusion); the portfolio's beta to the benchmark equal to the benchmark's
 (beta_neutral). The objective is quadratic and every constraint is linear,
 so the problem is a convex quadratic program with one global minimum, solved by
-cvxpy with the solver named in constants.OPT_SOLVER. Two safeguards (notebook 11,
+cvxpy with the solver named in constants.OPT_SOLVER. Two safeguards (notebook 04,
 check D5): when the turnover cap is among the constraints, the smallest feasible
 one-way turnover is found first, by a linear program, so that the solver is never
 handed a capped problem that has no solution (a cap below that turnover is raised
@@ -142,7 +142,7 @@ def _build(Ls: list, b: np.ndarray, lower: np.ndarray, upper: np.ndarray, w0: np
     if w0 is not None:
         # one-way turnover through explicit purchases p and sales n, w - w0 = p - n: the same quantity as half the sum of
         # absolute changes, in the form in which trades are written as buys and sells. The solver's status is not relied on
-        # in either form (notebook 11, check D5: on a month with no feasible portfolio the solver reported "optimal" with
+        # in either form (notebook 04, check D5: on a month with no feasible portfolio the solver reported "optimal" with
         # weights that fail the budget); check() tests every returned portfolio, and _solve poses a capped problem only
         # after the smallest feasible turnover is known.
         p = cp.Variable(N, nonneg=True)
@@ -211,7 +211,7 @@ def _solve(Sigmas: list, b, constraints, w_prev, tilt_mask, exclude_mask, turnov
     if cap is not None:
         # feasibility first: the smallest one-way turnover the other constraints allow, from a linear program. A cap below
         # it would hand the solver a problem with no solution, and on such a problem the solver's status is not reliable
-        # (notebook 11, check D5); so the cap is raised to that turnover, with a margin of one part in a million plus tol,
+        # (notebook 04, check D5); so the cap is raised to that turnover, with a margin of one part in a million plus tol,
         # and the month is marked relaxed, before the capped problem is posed.
         w_t, prob_t = _build(Ls, b, lower, upper, w0, None, objective="turnover", betas=betas)
         _run(prob_t, solver, options)
@@ -299,11 +299,11 @@ def masks(columns, tilt=C.TILT_INDUSTRIES, exclude=()) -> tuple[np.ndarray, np.n
 
 
 # ---------------------------------------------------------------------------
-# Version 2, module A: the factor objective under the mandate (notebook 14)
+# The factor objective under the mandate (notebook 11)
 # ---------------------------------------------------------------------------
 # A second problem beside the first, which stays as it is. For a month with
 # benchmark weights b, a monthly covariance Sigma, the industries' betas B to
-# the six factors (N by K, estimated before the month as in notebook 13) and
+# the six factors (N by K, estimated before the month as in notebook 06) and
 # the target vector s (constants.FO_TARGET_SIGN), the optimiser finds the
 # weights w that maximise the targeted exposure s' B' (w - b) under every
 # constraint of the named set and the budget: the forecast tracking error
@@ -326,8 +326,7 @@ class FactorSolution(Solution):
 
 def _run_factor(prob, solver: str, options: dict) -> None:
     """As `_run`, with a third pass at the looser rule of constants.FO_SOLVER_OPTIONS_LOOSE when the solver fails
-    outright at the first two, and no exception when the third fails as well (added 18 October 2026, before notebook
-    15's first recorded run). Two cases were met while the notebook was built: a month in which the budget cone and
+    outright at the first two, and no exception when the third fails as well. Two cases show why: a month in which the budget cone and
     the turnover cap are both active, where the interior-point method stalls at a residual of 1e-7 and then fails at
     the default rule, which the third pass solves; and a month in which the tracking-error minimiser exceeds the
     budget by a hundredth of a basis point, so that the factor problem has no interior and the solver reports a

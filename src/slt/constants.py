@@ -18,8 +18,8 @@ Sources cited by short name below:
   French: Ken French's data library, downloaded at run time and never committed.
   The source repository: github.com/ochofer/optimal-vs-naive-diversification at
     commit 5414f14, whose constants are cited here by their names there.
-  The source of paired.py: github.com/ochofer/risk-models-for-index-tracking at
-    commit 5b48342.
+  The source of paired.py and optimiser.py: github.com/ochofer/risk-models-for-index-tracking
+    at commit 5b48342.
   Brinson and Fachler (1985), "Measuring Non-U.S. Equity Portfolio Performance",
     Journal of Portfolio Management 11(3), 73-76.
   Shumway (1997), "The Delisting Bias in CRSP Data", Journal of Finance 52(1),
@@ -909,7 +909,7 @@ ALLOCATION_SELECTION_LEVEL = 0.95
 SOURCE_REPOSITORY = "https://github.com/ochofer/optimal-vs-naive-diversification"
 SOURCE_COMMIT = "5414f14"
 COPIED_FILES = {
-    "optimiser.py": ("src/bp/optimiser.py", "8944b967bb5969fe3c4b2ffbc603aa2b75a6fddc0683735fc842ec241e303b93"),
+    "optimiser.py": ("src/bp/optimiser.py", "efcdde91a432d81b16bcf704a2a43489237451409ca93638215dfaff3258eb98"),
     "covariance.py": ("src/bp/covariance.py", "55cb25bb4aec83d7b1924248518a5b72a87b193263d383e2e93422779fe47534"),
     "attribution.py": ("src/bp/attribution.py", "63a5536c08a0ae25f90c5af954c05856c3ff6ef5b33ee7bf31545194ffeb9f1e"),
     "rules.py": ("src/bp/rules.py", "4cbfb330a519059042da03cf8ceab5a42cde394275d3ac3ea3fc7bf9305166eb"),
@@ -922,8 +922,11 @@ COPIED_FILES = {
 # the bootstrap in chunks of draws, and calls neither the daily size check
 # (simulate_garch_pair, size_check_daily) nor the functions of the Student-t
 # interval (influence_series, batch_means, student_t_cdf, student_t_quantile).
-COPIED_FROM_REPOSITORY = {"paired.py": "https://github.com/ochofer/risk-models-for-index-tracking"}
-COPIED_AT_COMMIT = {"paired.py": "5b48342"}
+# optimiser.py is copied from the same repository at the same commit, which its
+# first line names.
+COPIED_FROM_REPOSITORY = {"paired.py": "https://github.com/ochofer/risk-models-for-index-tracking",
+                          "optimiser.py": "https://github.com/ochofer/risk-models-for-index-tracking"}
+COPIED_AT_COMMIT = {"paired.py": "5b48342", "optimiser.py": "5b48342"}
 # The copies live in src/slt/source/, not beside the
 # study's own modules: covariance.py imports the source's rules module at its top,
 # so rules.py is copied as well, and the copies read their constants by the source's
