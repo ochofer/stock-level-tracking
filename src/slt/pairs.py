@@ -1,7 +1,7 @@
 """
 The paired tests of notebook 13: two realised tracking errors measured on the same months, compared with the variance
-test of Ledoit and Wolf (2011) as the source repository's paired.py computes it (src/slt/source/paired.py, copied
-unchanged).
+test of Ledoit and Wolf (2011) as the paired.py of risk-models-for-index-tracking computes it (src/slt/source/paired.py,
+copied unchanged).
 
 With no verdict (constants.PAIRED_). Everything here reads the active returns as committed, results/<vintage>/active_returns_monthly.csv,
 and runs no path, so anyone can rerun it from the repository alone. size_table() is the expectation P1, the test's

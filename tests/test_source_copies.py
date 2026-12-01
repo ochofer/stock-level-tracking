@@ -1,8 +1,9 @@
 """The code copied from the source repository: each copy is the source file unchanged below its first line, and
 the constants the copies read are the source's.
 
-The source repository is github.com/ochofer/optimal-vs-naive-diversification at constants.SOURCE_COMMIT, or at the
-later commit constants.COPIED_AT_COMMIT names for a file copied after it. Its files are hashed in
+The source repository is github.com/ochofer/optimal-vs-naive-diversification at constants.SOURCE_COMMIT, or, for a
+file copied from another repository, the one constants.COPIED_FROM_REPOSITORY names, at the commit
+constants.COPIED_AT_COMMIT names. The files are hashed in
 constants.COPIED_FILES; a copy fails here if one byte below its first line differs.
 src/slt/source/constants.py must hold exactly the names the copies reference, and no module outside
 src/slt/source/ may read it. Its values, and the values this study takes from the source unchanged, are compared
@@ -26,7 +27,7 @@ from slt.source import constants as SC  # noqa: E402
 
 SOURCE = ROOT / C.COPIED_INTO
 COPIES = sorted(p for p in SOURCE.glob("*.py") if p.name not in ("__init__.py", "constants.py"))
-FIRST_LINE = re.compile(r"^# Copied verbatim from (src/bp/\w+\.py) at commit (\w+) of github\.com/ochofer/optimal-vs-naive-diversification;")
+FIRST_LINE = re.compile(r"^# Copied verbatim from (src/bp/\w+\.py) at commit (\w+) of (github\.com/ochofer/[\w-]+);")
 
 # Where this study takes a value from the source unchanged: this study's name, and the source's.
 TAKEN_UNCHANGED = {
@@ -59,6 +60,7 @@ def test_each_copy_is_the_source_file_below_its_first_line(path):
     assert m, f"{path.name}: the first line does not name the source file and the commit"
     source_path, digest = C.COPIED_FILES[path.name]
     assert m.group(1) == source_path and m.group(2) == C.COPIED_AT_COMMIT.get(path.name, C.SOURCE_COMMIT)
+    assert m.group(3) == C.COPIED_FROM_REPOSITORY.get(path.name, C.SOURCE_REPOSITORY).removeprefix("https://")
     assert hashlib.sha256(rest).hexdigest() == digest, f"{path.name} differs from the source file"
 
 

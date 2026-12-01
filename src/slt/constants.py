@@ -18,6 +18,8 @@ Sources cited by short name below:
   French: Ken French's data library, downloaded at run time and never committed.
   The source repository: github.com/ochofer/optimal-vs-naive-diversification at
     commit 5414f14, whose constants are cited here by their names there.
+  The source of paired.py: github.com/ochofer/risk-models-for-index-tracking at
+    commit 5b48342.
   Brinson and Fachler (1985), "Measuring Non-U.S. Equity Portfolio Performance",
     Journal of Portfolio Management 11(3), 73-76.
   Shumway (1997), "The Delisting Bias in CRSP Data", Journal of Finance 52(1),
@@ -772,7 +774,7 @@ E9_JUDGED_ON = COV_ESTIMATORS
 # their active returns move together (a correlation of 0.996 for the sample and the
 # Ledoit-Wolf estimators at the 2% cap), so the difference between them is far less
 # noisy than either figure. The test is the variance test of Ledoit and Wolf (2011),
-# copied unchanged from the source repository as src/slt/source/paired.py: the
+# copied unchanged from risk-models-for-index-tracking as src/slt/source/paired.py: the
 # difference of the two log variances with its delta-method standard error, a
 # studentised circular block bootstrap of the paired months for its p-value, and from
 # the same resamples a 95% interval for the difference of the two realised tracking
@@ -911,15 +913,17 @@ COPIED_FILES = {
     "covariance.py": ("src/bp/covariance.py", "55cb25bb4aec83d7b1924248518a5b72a87b193263d383e2e93422779fe47534"),
     "attribution.py": ("src/bp/attribution.py", "63a5536c08a0ae25f90c5af954c05856c3ff6ef5b33ee7bf31545194ffeb9f1e"),
     "rules.py": ("src/bp/rules.py", "4cbfb330a519059042da03cf8ceab5a42cde394275d3ac3ea3fc7bf9305166eb"),
-    "paired.py": ("src/bp/paired.py", "de8c800223b15ed2971efacfcb9fae6666c6a9b192d272dec565f55d6adcfca9"),
+    "paired.py": ("src/bp/paired.py", "c35c995ae49839f2bc72bdf3a4dded136c3182217a5df3de44bcf70ea114f618"),
 }
 # paired.py, the paired test of two realised tracking errors of section 7 (PAIRED_),
-# is copied from the source repository at the commit below, which its first line
-# names. It reads no constant: every setting is passed by its caller. This study
-# calls test() without its optional argument that computes the bootstrap in chunks of
-# draws, and does not call the daily size check (simulate_garch_pair,
-# size_check_daily).
-COPIED_AT_COMMIT = {"paired.py": "ca0ec64"}
+# is copied from risk-models-for-index-tracking at the commit below, which its first
+# line names with the repository. It reads no constant: every setting is passed by
+# its caller. This study calls test() without its optional argument that computes
+# the bootstrap in chunks of draws, and calls neither the daily size check
+# (simulate_garch_pair, size_check_daily) nor the functions of the Student-t
+# interval (influence_series, batch_means, student_t_cdf, student_t_quantile).
+COPIED_FROM_REPOSITORY = {"paired.py": "https://github.com/ochofer/risk-models-for-index-tracking"}
+COPIED_AT_COMMIT = {"paired.py": "5b48342"}
 # The copies live in src/slt/source/, not beside the
 # study's own modules: covariance.py imports the source's rules module at its top,
 # so rules.py is copied as well, and the copies read their constants by the source's
