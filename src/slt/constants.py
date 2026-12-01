@@ -900,7 +900,7 @@ ALLOCATION_SELECTION_LEVEL = 0.95
 # about 4.6%.
 
 # ---------------------------------------------------------------------------
-# 8. Code copied from the source repository
+# 8. Code copied from the two source repositories
 # ---------------------------------------------------------------------------
 
 # Copied verbatim at the commit below into src/slt/, with the source path and the

@@ -1273,7 +1273,7 @@ NB08 = [
     md("""
 # 08. The mandate: the constraints, the copied optimiser and one month worked through
 
-**What this notebook does.** It sets out the four sets of constraints the study runs, written into `src/slt/constants.py` before any path ran. It checks that the optimiser is the source repository's, unchanged, and works one month of the extraction through it under each of the four sets.
+**What this notebook does.** It sets out the four sets of constraints the study runs, written into `src/slt/constants.py` before any path ran. It checks that the optimiser is the file copied from Which risk model for an index mandate? (risk-models-for-index-tracking at 5b48342), unchanged, and works one month of the extraction through it under each of the four sets.
 
 **Why it comes here.** Notebook 07 built the month's matrices of variances and covariances. This notebook shows what the optimiser does with one of them before the script runs it 7,344 times, 24 paths over 306 months. Every rule that decides a weight is in this notebook or in the constants, and the script adds nothing to them.
 
@@ -1308,7 +1308,7 @@ Running time: about three minutes, most of it reading the extraction.
     md("""
 ## 1. The copied optimiser
 
-The optimiser is the source repository's `optimiser.py`, copied into `src/slt/source/` with its first line naming the source file and commit and every other line unchanged. The cell recomputes the SHA-256 of each copy without its first line and compares it with the source file's. The study's own module, `src/slt/mandate.py`, builds the same problem from the copy's own pieces and adds the constraints the copy does not take, all of them sums over groups of weights: the bound per company and the sector bound. Its tests in `tests/test_mandate.py` solve the source's own constraint sets on made-up months with both and require the same weights within one millionth, a month in which the cap has to be raised included.
+The optimiser is `optimiser.py` of Which risk model for an index mandate? (risk-models-for-index-tracking at 5b48342), copied into `src/slt/source/` with its first line naming the source file and commit and every other line unchanged. The cell recomputes the SHA-256 of each copy without its first line and compares it with the source file's. The study's own module, `src/slt/mandate.py`, builds the same problem from the copy's own pieces and adds the constraints the copy does not take, all of them sums over groups of weights: the bound per company and the sector bound. Its tests in `tests/test_mandate.py` solve the source's own constraint sets on made-up months with both and require the same weights within one millionth, a month in which the cap has to be raised included.
 """),
     code("""
 for name, (source, digest) in sorted(C.COPIED_FILES.items()):
@@ -1369,7 +1369,7 @@ print("written:", X.write_results("mandate_worked_month.json", record=record).re
     md("""
 ## What was learned, and what could be wrong
 
-What the notebook establishes: that the optimiser is the source's, that the constraint sets do what the constants say on a month of the extraction, and how far the mandate moves the portfolio from the benchmark in one month.
+What the notebook establishes: that the optimiser is the copied file, unchanged, that the constraint sets do what the constants say on a month of the extraction, and how far the mandate moves the portfolio from the benchmark in one month.
 
 What could still be wrong. One month says nothing about the others: a constraint that does not bind in July 2008 may bind in another month, and the script records every binding count. The worked month starts from the benchmark, so it shows no turnover cap at work. And the forecast tracking error rests on the covariance matrix; whether it is right is the bias statistic of notebook 09.
 """),
@@ -2101,7 +2101,7 @@ NB13 = [
 - *path*: one covariance estimator under one constraint set at one cap on chosen turnover, run month by month from July 1999 to December 2024. The *mandate* is constraint set C3 of notebook 08.
 - *expectation*: a test of a result fixed in advance. Its *verdict* is met or not met.
 - *standard error*: the standard deviation an estimate would have across samples of the same length, its uncertainty.
-- *paired test*: a test of the difference between two figures measured on the same months, which uses what the two series share month by month. Here it is the variance test of Ledoit and Wolf (2011), copied unchanged from the repository of Optimal versus naive diversification as `src/slt/source/paired.py`.
+- *paired test*: a test of the difference between two figures measured on the same months, which uses what the two series share month by month. Here it is the variance test of Ledoit and Wolf (2011), copied unchanged from Which risk model for an index mandate? (risk-models-for-index-tracking at 5b48342) as `src/slt/source/paired.py`.
 - *circular block bootstrap*: a way of measuring the uncertainty of a figure from new samples of the same length taken from the months, in blocks of 12 consecutive months, the last month followed by the first, so that the correlation of nearby months is kept. The *seed* is the number that starts the random choice of blocks, so that a rerun gives the same samples.
 - *p-value*: from the bootstrap, the probability of a difference at least as far from zero as the one observed if the two variances were equal.
 - *95 per cent interval*: the range around the difference of the two tracking errors that the bootstrap gives at the 95 per cent level. A difference whose interval excludes zero is statistically significant at that level.
