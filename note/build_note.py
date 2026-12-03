@@ -10,6 +10,7 @@ the author written into its metadata after printing, because Chromium writes the
 """
 import argparse
 import datetime
+import html
 import os
 import re
 import sys
@@ -24,7 +25,7 @@ NAME = "stock-level-tracking_note_2026-11"
 HTML_OUT = os.path.join(SCRIPT_DIR, NAME + ".html")
 PDF_OUT = os.path.join(SCRIPT_DIR, NAME + ".pdf")
 FOOTER = ('<div style="width:100%;font:7.5pt Georgia,serif;color:#6b7280;padding:0 20mm;display:flex;justify-content:space-between">'
-          '<span>Carlo Hofer &middot; Stock-level index tracking &middot; Note, November 2026</span>'
+          '<span>Carlo Hofer &middot; S&amp;P 500 index tracking and performance attribution &middot; Note, November 2026</span>'
           '<span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>')
 
 ap = argparse.ArgumentParser()
@@ -58,7 +59,7 @@ if not args.no_pdf:
         browser.close()
     reader = PdfReader(PDF_OUT)
     writer = PdfWriter(clone_from=reader)
-    title = re.search(r"<title>(.*?)</title>", page).group(1)
+    title = html.unescape(re.search(r"<title>(.*?)</title>", page).group(1))
     writer.add_metadata({"/Title": title, "/Author": "Carlo Hofer", "/Creator": "HTML rendered to PDF with Chromium"})
     with open(PDF_OUT, "wb") as f:
         writer.write(f)

@@ -1,4 +1,4 @@
-# Stock-level index tracking: a point-in-time benchmark, a long-only mandate and its performance attribution by sector
+# S&P 500 index tracking and performance attribution: a point-in-time benchmark, a long-only mandate, and its active return by sector
 
 The study rebuilds the S&P 500 month by month from the list of its members kept by the Center for Research in Security Prices (CRSP), and runs a long-only index-tracking mandate on it. It measures how far the mandate's portfolio strays from the benchmark, how well each of four covariance estimators forecasts that distance, what the turnover is made of, and where the active return comes from by sector.
 
