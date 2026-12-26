@@ -97,6 +97,8 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
     cov = read("covariance_summary.json", res)                                          # notebook 07
     counts = read("attribution_counts_by_year.csv", res)                               # notebook 11
     universe = read("universe_summary.json", res)                                       # notebook 02
+    studentised = read("bias_intervals_studentised.csv", res)                          # notebook 09
+    newey_west = read("factor_attribution_newey_west.csv", res)                       # notebook 11
 
     EST = F.ORDER
     LBL = F.LABELS
@@ -117,6 +119,14 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
     t1 = F.tracking_error_by_estimator(res)
     P["te_lo"], P["te_hi"] = lohi(t1["realised"])
     P["bias_lo"], P["bias_hi"] = lohi(t1["bias"], 2)
+    # The lower ends of the four bootstrap intervals, each above the tolerance's upper end, and Ledoit-Wolf's
+    # studentised interval at blocks of 24 months, which starts below it.
+    lows = [intervals.loc[MAIN[e], "interval_low"] for e in EST]
+    assert min(lows) > C.E6_BIAS_RANGE[1], "the text says each interval lies above the tolerance"
+    P["bias_ci_lo"], P["bias_ci_hi"] = lohi(lows, 2)
+    s24 = studentised[(studentised["path"] == MAIN["ledoit_wolf"]) & (studentised["block"] == 24)].iloc[0]
+    assert s24["interval_low"] < C.E6_BIAS_RANGE[1] < s24["interval_high"], "the text says no excess over 1.25 is detected there"
+    P["lw_stud24_lo"] = f"{s24['interval_low']:.2f}"
     # The bias statistic is not the ratio of the realised to the mean forecast, and the
     # pages say so beside the two columns. The understatement in per cent is the bias statistic less one.
     P["ratio_lo"], P["ratio_hi"] = lohi(t1["realised"] / t1["forecast"], 2)
@@ -171,13 +181,6 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
     assert sorted(p[2] for p in bind_all) == [0.005, 0.01, 0.02], "the text names the caps at which the cap binds in every month on Ledoit-Wolf"
     for p in bind_all:
         assert paths[C.PATH_LABELS[p]]["turnover_chosen_per_year"] > 12 * p[2], "the text says chosen turnover lies above twelve times the cap"
-    CAP_RELAXED = ("In a month where the other constraints need more chosen turnover than the cap allows, the cap gives way to the "
-                   "least turnover they need. This happens in the first month of every optimised portfolio with a cap under the mandate, {{cr_first_w}}, "
-                   "when the portfolio leaves the benchmark for the mandate and needs {{cr_first}} per cent, and in {{cr_lw_more}} further "
-                   "months at the {{cr_tight}} per cent cap on the Ledoit-Wolf estimator and {{cr_fa_more}} on the factor estimator. So on "
-                   "the Ledoit-Wolf estimator at caps of 0.5, 1 and 2 per cent, where the cap binds in every month, chosen turnover a "
-                   "year lies a little above twelve times the cap.")
-    P["cap_relaxed"] = re.sub(r"\{\{(\w+)\}\}", lambda m: P[m.group(1)], CAP_RELAXED)
 
     # --- Figure 2: by year, the Ledoit-Wolf path ---
     t2 = F.tracking_error_by_year(res)
@@ -219,6 +222,11 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
     P["other_alloc_se_max"] = num(t4[t4["sector"] != "10"]["allocation_se"].max())
     P["fs_lw_total"], P["fs_lw_total_se"] = num(BP * factor[MAIN["ledoit_wolf"]]["factor total (per year)"]), num(BP * factor[MAIN["ledoit_wolf"]]["factor total (standard error)"])
     P["fs_lw_resid"], P["fs_lw_resid_se"] = num(BP * factor[MAIN["ledoit_wolf"]]["residual (per year)"]), num(BP * factor[MAIN["ledoit_wolf"]]["residual (standard error)"])
+    nw = newey_west[newey_west["path"] == MAIN["ledoit_wolf"]].set_index("term")
+    assert not nw.loc["factor total", "beyond"] and not nw.loc["residual", "beyond"] and nw.loc["Mkt-RF", "beyond"], \
+        "the text says the six-factor total and the residual are not statistically significant and the market contribution is"
+    P["fs_lw_total_nw"], P["fs_lw_resid_nw"] = (num(BP * nw.loc[t, "newey_west_se"]) for t in ("factor total", "residual"))
+    P["fs_lw_mkt"], P["fs_lw_mkt_nw"] = num(BP * nw.loc["Mkt-RF", "per_year"]), num(BP * nw.loc["Mkt-RF", "newey_west_se"])
     P["mkt_exp_lo"], P["mkt_exp_hi"] = (num(x, 4, True) for x in sorted(factor[MAIN[e]]["exposure Mkt-RF"] for e in EST)[::3])
     tilt = read("tilt_cap.csv", res).set_index("path")                                 # notebook 11
     P["cap_lw_at"], P["cap_tilted"] = f"{int(tilt.loc[MAIN['ledoit_wolf'], 'at_cap']):,}", f"{int(tilt.loc[MAIN['ledoit_wolf'], 'tilted_stock_months']):,}"
@@ -294,8 +302,8 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
                    f"choose its length from the data. At blocks of {blocks} months, with no verdict, the sample estimator's "
                    f"difference from Ledoit-Wolf has "
                    f"intervals of {ivs[0]}, {ivs[1]} and {ivs[2]}, with Holm p-values of {holms[0]}, {holms[1]} and "
-                   f"{holms[2]}, and none of the other six differences is statistically significant at the 5 per cent level at "
-                   f"any length, where they could detect differences of {det[0]} to {det[1]} basis points a year four times "
+                   f"{holms[2]}, and for none of the other six is a difference detected at the 5 per cent level at "
+                   f"any length, where the test would detect differences of {det[0]} to {det[1]} basis points a year four times "
                    f"in five. The sample estimator's difference is therefore statistically significant at the 5 per cent "
                    f"level at all four lengths, tested on its own. At {C.PAIRED_OTHER_BLOCKS[-1]} months its Holm p-value is "
                    f"{holms[2]}, and {n24:,} samples cannot place it on either side of 0.05.")
@@ -366,14 +374,6 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
         "the text names the two paths whose interval reaches into the tolerance"
     assert len(C.MONTHLY_PATHS) == 12 and all(intervals.loc[C.PATH_LABELS[p], "interval_low"] > band_hi
                                               for p in C.MONTHLY_PATHS if p not in reach)
-    a_, b_ = (intervals.loc[C.PATH_LABELS[p]] for p in sorted(reach, key=lambda p: p[2]))
-    P["band_reach"] = (f"Of the twelve optimised portfolios under the mandate, two have an interval that reaches into the tolerance, both on "
-                       f"the Ledoit-Wolf estimator: at the 0.5 per cent cap the bias statistic is {a_['bias']:.2f}, with an "
-                       f"interval of {a_['interval_low']:.2f} to {a_['interval_high']:.2f}, and at the 1 per cent cap "
-                       f"{b_['bias']:.2f}, from {b_['interval_low']:.2f} to {b_['interval_high']:.2f}, so on those two optimised portfolios "
-                       f"the excess over {band_hi} is not statistically significant at the 5 per cent level, and the data do "
-                       f"not rule out a forecast inside the tolerance. On the other ten it is statistically significant at that "
-                       f"level, each interval lying wholly above {band_hi}.")
     P["table2"] = table(["Optimised portfolio", "Realised tracking error", "Mean forecast", "Bias statistic (95 per cent interval)", "Active return, gross",
                          "Newey-West standard error", "Active return, net at 10 bp", "Total turnover, % a year",
                          "Chosen turnover, % a year", "Names held, mean"], rows2)
@@ -479,9 +479,9 @@ def build(repo, build_date: datetime.date | None = None) -> tuple:
 
     # --- the four Key points of the dashboard ---
     KEY_POINTS = [
-        "Under the mandate the optimised portfolios built with the four covariance estimators realise 78.9 to 83.6 basis points a year of tracking error, and every estimator's forecast underestimates it. The bias statistic is 1.48 to 1.85, above the tolerance of 0.8 to 1.25, i.e., the realised active return is 48 to 85 per cent more volatile than forecast.",
-        "Index changes require 2.99 per cent a year of the 26.26 per cent of one-way turnover of the optimised portfolio built with Ledoit-Wolf, i.e., 11.4 per cent. Loosening the cap on chosen turnover from 0.5 per cent a month to none raises chosen turnover from 6.3 to 59.4 per cent a year on Ledoit-Wolf and from 6.2 to 14.9 on the factor estimator, and lowers the mean forecast on both. Neither estimator's realised tracking error changes by an amount that is statistically significant at the 5 per cent level on a paired test: +3.1 basis points a year on Ledoit-Wolf, with a 95 per cent interval of −3.6 to +9.8, and −3.7 on the factor estimator, from −18.9 to +11.4, where the comparisons could detect changes of 9.1 and 17.3 four times in five.",
-        'On average across months, allocation is the largest of the three Brinson-Fachler terms in absolute value on the three structured estimators, i.e., Ledoit-Wolf, factor and principal-component: 16.4 to 16.7 basis points a month, against 10.6 to 13.8 for selection and 1.5 to 2.2 for interaction. Over the 306 months the mean active return is +0.2 to +13.7 basis points a year before costs, and on no optimised portfolio is it, or any of its three terms, statistically significant at the 5 per cent level. A mean active return of about 35 basis points a year in either direction would be needed. The six factors explain 2 to 13 per cent of its variance.',
+        "Under the mandate the optimised portfolios built with the four covariance estimators realise 78.9 to 83.6 basis points a year of tracking error, and every estimator's forecast underestimates it: the bias statistic is 1.48 to 1.85, i.e., the realised active return is 48 to 85 per cent more volatile than forecast, with 95 per cent intervals from a circular block bootstrap of the months that start at 1.29 to 1.63. Each lies above the tolerance of 0.8 to 1.25, so the excess over it is statistically significant at the 5 per cent level on each estimator, for Ledoit-Wolf narrowly: on a studentised interval at blocks of 24 months its interval starts at 1.22, and there no excess over 1.25 is detected.",
+        "Index changes require 2.99 per cent a year of the 26.26 per cent of one-way turnover of the optimised portfolio built with Ledoit-Wolf, i.e., 11.4 per cent. Loosening the cap on chosen turnover from 0.5 per cent a month to none raises chosen turnover from 6.3 to 59.4 per cent a year on Ledoit-Wolf and from 6.2 to 14.9 on the factor estimator, and lowers the mean forecast on both. On a paired test no difference in realised tracking error is detected at the 5 per cent level on either estimator: +3.1 basis points a year on Ledoit-Wolf, with a 95 per cent interval of −3.6 to +9.8, and −3.7 on the factor estimator, from −18.9 to +11.4, where the test would detect differences of 9.1 and 17.3 four times in five.",
+        'On average across months, allocation exceeds selection in absolute value on the three structured estimators, i.e., Ledoit-Wolf, factor and principal-component: 16.4 to 16.7 basis points a month, against 10.6 to 13.8 for selection, a difference statistically significant at the 5 per cent level on a circular block bootstrap of the months on each of the four optimised portfolios, its 95 per cent interval starting at 0.5 to 4.3. Interaction averages 1.5 to 2.2. Over the 306 months no mean active return before costs, and none of its three terms, is statistically significant at the 5 per cent level on its Newey-West standard error: a mean active return of about 35 basis points a year in either direction would be needed. The six factors explain 2 to 13 per cent of its variance.',
         "The benchmark rebuilt from CRSP's list of index members reproduces CRSP's own value-weighted return of the same list with a tracking error of {{recon_te}} basis points a year from {{recon_years_first}} to {{recon_years_last}}. Its spreads between the top and bottom quintiles on momentum and on variance have correlations of {{mom_corr}} and {{var_corr}} with the same spreads within Kenneth R. French's largest size quintile.",
     ]
     for k, text in enumerate(KEY_POINTS, 1):
